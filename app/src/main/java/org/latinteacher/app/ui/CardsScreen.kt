@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -53,6 +55,13 @@ fun CardsScreen(content: Content, unit: CourseUnit, onDone: () -> Unit, onClose:
             key(index) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
                     CardBody(content, card)
+                    hebrewGrammar[unit.id]?.getOrNull(index)?.let { explanation ->
+                        Text("הסבר בעברית", style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.fillMaxWidth().padding(top = 20.dp), textAlign = TextAlign.Right)
+                        Text(explanation, style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Rtl),
+                            textAlign = TextAlign.Right, lineHeight = 24.sp,
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
+                    }
                     if (index == cards.size - 1) {
                         Text(stringResource(R.string.grammar_reference, unit.refs), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 16.dp))
