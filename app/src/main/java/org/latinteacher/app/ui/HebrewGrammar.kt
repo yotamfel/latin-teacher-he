@@ -258,4 +258,13 @@ internal val hebrewGrammar = mapOf(
         "malo — להעדיף\nmalo, malle, malui. בהווה: malo, mavis, mavult, malumus, mavultis, malunt. החלופה שאינה מועדפת באה אחרי quam: vincere quam capi malo — אני מעדיף לנצח ולא להילכד. אפשר גם מושא שמני: bellum maluit — העדיף מלחמה.",
         "זמנים וצורות נוספות\nהאימפרפקט volebam, nolebam, malebam; העתיד של volo: volam, voles, volet, volemus, voletis, volent. הפרפקט volui, nolui, malui. volens הוא בינוני הווה במשמעות רוצה או מוכן. voluisse הוא מקור פרפקט: לרצות קודם לכן. Velle non discitur — אין לומדים לרצות."
     ),
+    "4.07" to listOf(
+        "eo — ללכת\nצורות היסוד eo, ire, ii, itum. בהווה: eo, is, it, imus, itis, eunt. הבסיס i משתנה ל־e לפני a, o, u. האימפרפקט ibam והעתיד ibo. הציווי i ליחיד ו־ite לרבים. בינוני ההווה iens, בסיס eunt-, ובינוני העתיד iturus. יש להבחין בין eo הפועלי, eo ככינוי באבלטיב ו־eo כתואר הפועל המציין יעד.",
+        "תרכובות של eo\nabeo — להסתלק; exeo — לצאת; redeo — לחזור; transeo — לעבור; pereo — לאבד את החיים או ללכת לאיבוד. הנטייה דומה ל־eo: abiit הוא פרפקט, perierat הוא פלוסקוומפרפקט, rediturum esse הוא מקור עתיד פעיל.",
+        "fero — לשאת, להביא, לסבול\nצורות היסוד fero, ferre, tuli, latum. בהווה חלק מהצורות חסרות תנועת חיבור: fers, fert, fertis. הציווי fer; המקור הפעיל ferre והסביל ferri. האימפרפקט ferebam והעתיד feram, feres נוטים בדומה ל־duco. בסיסי הפרפקט והסופינום שונים מבסיס ההווה.",
+        "תרכובות של fero\nafferō, attulī, allātum — להביא; auferō, abstulī, ablātum — לקחת; referō, rettulī, relātum — להחזיר. התחיליות משתנות לעיתים בהתאם לעיצור הבא. differo עשוי לציין דחייה או הבדל. גם tollo, tollere, sustuli, sublatum משתמש בבסיסים שמקורם בתרכובת של fero.",
+        "fio — להיעשות, להפוך, להתרחש\nfio, fieri, factus sum משמש כסביל של facio במערכת ההווה, וכן במשמעות להפוך או להתרחש. הצורות הנטויות במערכת ההווה פעילות בצורתן, אך המקור fieri סביל בצורתו. הפרפקט factus sum. cur iste fit consul? — מדוע הוא מתמנה לקונסול? consul בנומינטיב. צורות הגוף הראשון והשני ברבים נדירות בפרוזה קלאסית.",
+        "פעלים חסרי מערכת הווה: odi, memini, coepi\nodi — אני שונא; memini — אני זוכר. צורתם פרפקט אך משמעותם הווה; oderam ו־memineram מציינים עבר. odisse ו־meminisse הם מקורות פרפקט בצורתם אך מתורגמים לשנוא ולזכור. coepi לעומת זאת פירושו התחלתי, במשמעות עבר רגילה.",
+        "inquit ו־ait — פועלי אמירה חסרי נטייה מלאה\ninquam, inquis, inquit מופיעים בדרך כלל בתוך ציטוט ישיר: אמרתי, אמרת, אמר. ait (ברבים aiunt) יכול להקדים ציטוט או לקבל אקוזטיב ומקור: Deos rerum omnium esse testes ait — הוא אומר שהאלים עדים לכל הדברים."
+    ),
 )
