@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, hebrew-learning]
   pull_request:
   workflow_dispatch:
 
@@ -49,6 +49,7 @@ jobs:
       # The release bundle for Google Play. It is signed when the upload key is in the repository's
       # secrets (docs/store/release.md); otherwise it is built unsigned, to show that the release builds.
       - name: Build the release bundle
+        if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
         env:
           UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
           UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
@@ -57,7 +58,7 @@ jobs:
         run: |
           signed=no
           # the key is used for what is on main only, never for a pull request
-          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
             echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
             export UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
             signed=yes
@@ -72,6 +73,7 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v5
+        if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
         with:
           name: latin-teacher-release-bundle
           path: app/build/outputs/bundle/release/app-release.aab
