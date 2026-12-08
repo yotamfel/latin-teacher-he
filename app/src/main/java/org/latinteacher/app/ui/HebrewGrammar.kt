@@ -242,4 +242,20 @@ internal val hebrewGrammar = mapOf(
         "זיהוי נושא המקור ומושאו\nאם למקור יש מושא ישיר, ייתכנו שני רכיבים באקוזטיב. סדר המילים מסייע אך אינו מכריע. Quid me existimas dicere? — מה אתה חושב שאני אומר? me הוא הנושא של dicere ו־quid הוא המושא. scit te fallere posse deos — הוא יודע שאתה יכול להונות את האלים; te נושא ו־deos מושא.",
         "אקוזטיב ומקור כנושא המשפט\nהצירוף יכול לשמש נושא של bonum est, necesse est או oportet. bonum est nos hic esse — טוב שאנחנו כאן. לעומת זאת, עם פועל אמירה סביל שכיח המבנה האישי בנומינטיב, dicitur fuisse. בוולגטה נפוצות גם פסוקיות quia או quoniam עם פועל נטוי."
     ),
+    "4.05" to listOf(
+        "פעלים דפוננטיים: צורה סבילה ומשמעות פעילה\nsequor פירושו אני עוקב, ולא עוקבים אחריי. במילון מופיעות שלוש צורות: sequor, sequi, secutus sum. כל פועל נוטה לפי קבוצת הנטייה הסבילה המתאימה לו. te sequor — אני עוקב אחריך; te הוא מושא באקוזטיב, רמז חשוב לכך שהמשמעות פעילה.",
+        "הפרפקט\nהפרפקט מורכב מבינוני ו־sum, כמו בפרפקט הסביל, אך המשמעות פעילה: locutus est — הוא דיבר. הבינוני מתאים לנושא במין ובמספר: lacrimae sunt verba secutae — הדמעות באו בעקבות המילים; secutae בנקבה רבים, ו־verba הוא המושא.",
+        "צורת המקור\nhortari — לעודד; vereri — לחשוש; sequi — לעקוב; pati — לסבול; mentiri — לשקר. הצורות נראות סבילות אך משמעותן פעילה. Scis tu me non mentiri — אתה יודע שאינני משקר; me הוא נושא המקור באקוזטיב.",
+        "הבינוניים\nsequens — עוקב; secutus — לאחר שעקב; secuturus — עומד לעקוב. בניגוד לפועל רגיל, הבינוני של הפרפקט בדפוננטי יכול לבטא פעולה קודמת פעילה. intuitus eum — לאחר שהביט בו; eum הוא המושא. בינוני ההווה והעתיד פעילים גם בצורתם, וכך גם מקור העתיד secuturus esse.",
+        "יחסות מיוחדות\nutor (להשתמש), fruor (ליהנות) ו־fungor (למלא תפקיד) מצריכים אבלטיב. illis iudicibus uti — להיעזר באותם שופטים. misereor (לרחם) מצריך גניטיב, ובוולגטה גם דאטיב: misertus est eis — ריחם עליהם.",
+        "פעלים דפוננטיים למחצה\naudeo, gaudeo, soleo ו־confido נוטים באופן פעיל במערכת ההווה, אך בפרפקט משתמשים בבינוני וב־sum במשמעות פעילה: ausus est — העז; gavisi sunt — שמחו. יש ללמוד מהמילון אילו פעלים שייכים לקבוצה זו או לקבוצת הדפוננטיים."
+    ),
+    "4.06" to listOf(
+        "volo — לרצות\nזהו פועל חריג: volo, vis, vult, volumus, vultis, volunt. המקור velle והפרפקט volui. בדרך כלל מצטרף אליו מקור: volumus videre — אנו רוצים לראות. אפשר גם מושא ישיר: idem volunt — הם רוצים אותו הדבר. אין לבלבל vis הפועלי עם שם העצם vis, כוח.",
+        "רצון שאדם אחר יפעל\nכאשר מבצע הפעולה הרצויה שונה מנושא volo, משתמשים באקוזטיב ומקור: volo te hoc facere — אני רוצה שתעשה זאת. te הוא נושא facere ו־hoc הוא מושאו. גם מקור סביל אפשרי: quem vultis dimitti? — את מי אתם רוצים שישחררו?",
+        "nolo — לא לרצות\nצורות היסוד nolo, nolle, nolui. בהווה: nolo, non vis, non vult, nolumus, non vultis, nolunt. משמעות הפועל יכולה להיות אי־רצון או סירוב. servi parere nolebant — העבדים סירבו לציית. nolumus hunc regnare — איננו רוצים שזה ימלוך.",
+        "ציווי שלילי\nnoli עם מקור פונה ליחיד, nolite עם מקור פונה לרבים. noli timere — אל תפחד; nolite judicare — אל תשפטו. זוהי דרך רגילה לבטא איסור בלטינית.",
+        "malo — להעדיף\nmalo, malle, malui. בהווה: malo, mavis, mavult, malumus, mavultis, malunt. החלופה שאינה מועדפת באה אחרי quam: vincere quam capi malo — אני מעדיף לנצח ולא להילכד. אפשר גם מושא שמני: bellum maluit — העדיף מלחמה.",
+        "זמנים וצורות נוספות\nהאימפרפקט volebam, nolebam, malebam; העתיד של volo: volam, voles, volet, volemus, voletis, volent. הפרפקט volui, nolui, malui. volens הוא בינוני הווה במשמעות רוצה או מוכן. voluisse הוא מקור פרפקט: לרצות קודם לכן. Velle non discitur — אין לומדים לרצות."
+    ),
 )
