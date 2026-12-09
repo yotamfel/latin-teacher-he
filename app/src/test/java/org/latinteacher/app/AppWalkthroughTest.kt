@@ -207,6 +207,7 @@ class AppWalkthroughTest {
         rule.onNodeWithText("נטייה ראשונה").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("אתה ליצן.").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("Scurra es.").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("בנומינטיב יחיד, ומתאר מה אתה.", substring = true).performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("You are a buffoon.").assertDoesNotExist()
     }
 

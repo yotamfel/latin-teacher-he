@@ -113,8 +113,10 @@ fun CardBody(content: Content, card: Card) {
                 Text(block.citation, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f))
                 if (block.note.isNotEmpty()) {
-                    Text(markup(block.note), style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.padding(top = 6.dp))
+                    Column(Modifier.padding(top = 6.dp)) {
+                        StudyText(block.note, translations.note(block.note), style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer, englishMarkup = true)
+                    }
                 }
             }
         }

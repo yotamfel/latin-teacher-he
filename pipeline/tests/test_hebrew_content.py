@@ -169,3 +169,18 @@ class HebrewContentTest(unittest.TestCase):
             for original, translated in row["options"].items():
                 if translated != original:
                     self.assertRegex(translated, HEBREW)
+
+    def test_notes_have_current_sources_and_hebrew_text(self):
+        translations = translation_rows("notes-he.tsv")
+        card_notes, beginner_notes = set(), set()
+        with closing(sqlite3.connect(ASSETS / "content.db")) as db:
+            for stage, body in db.execute("select unit.stage, card.body from card join unit on card.unit = unit.n"):
+                notes = {block["note"] for block in json.loads(body) if block["t"] == "ex" and block["note"]}
+                card_notes.update(notes)
+                if stage <= 2:
+                    beginner_notes.update(notes)
+            reading_notes = {note for (note,) in db.execute("select distinct note from reading_token where note <> ''")}
+        self.assertLessEqual(beginner_notes | reading_notes, translations.keys())
+        self.assertLessEqual(translations.keys(), card_notes | reading_notes)
+        for text in translations.values():
+            self.assertRegex(text, HEBREW)

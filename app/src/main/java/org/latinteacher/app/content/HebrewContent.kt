@@ -17,6 +17,7 @@ class HebrewContent(
     private val tableTitles: Map<String, String> = emptyMap(),
     private val tableLabels: Map<String, String> = emptyMap(),
     private val tableMeanings: Map<String, String> = emptyMap(),
+    private val notes: Map<String, String> = emptyMap(),
 ) {
     fun card(unit: String, title: String): String? = cards[unit]?.get(title)
 
@@ -38,6 +39,7 @@ class HebrewContent(
     fun tableTitle(english: String): String? = tableTitles[english]
     fun tableLabel(english: String): String? = tableLabels[english]
     fun tableMeaning(english: String): String? = tableMeanings[english]
+    fun note(english: String): String? = notes[english]
 
     fun explanationLabel(key: String): String? = explanations[key]?.substringBefore('|')?.takeIf { it.isNotBlank() }
 
@@ -66,6 +68,7 @@ class HebrewContent(
                 tableTitles = readTsv(assets, "table-titles-he.tsv"),
                 tableLabels = readTsv(assets, "table-labels-he.tsv"),
                 tableMeanings = readTsv(assets, "table-meanings-he.tsv"),
+                notes = readTsv(assets, "notes-he.tsv"),
             )
         }
 

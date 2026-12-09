@@ -293,6 +293,7 @@ private fun ReadingTranslation(sentence: ReadingSentence) {
 /** What the tapped word is: its dictionary form and meaning, its form, and the note on it. */
 @Composable
 private fun WordPanel(content: Content, t: Token) {
+    val translations = LocalHebrewContent.current
     val word = content.words[t.lemma]
     val enclitic = t.enclitic?.let { e -> content.words[e.removePrefix("-")] }
     Column(
@@ -306,14 +307,17 @@ private fun WordPanel(content: Content, t: Token) {
         Text(latin(word?.headword ?: t.form), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = ink)
         if (word != null) WordGloss(word.lemma, word.gloss, MaterialTheme.typography.bodyLarge, ink)
         if (enclitic != null) {
-            Text(markup(stringResource(R.string.word_with_enclitic, t.form.dropLast(t.enclitic.length - 1), t.enclitic, enclitic.gloss)),
+            Text(markup(stringResource(R.string.word_with_enclitic, t.form.dropLast(t.enclitic.length - 1), t.enclitic,
+                glossFor(enclitic.lemma, enclitic.gloss))),
                 style = MaterialTheme.typography.bodyMedium, color = ink)
         }
         Text(parseText(t), style = MaterialTheme.typography.bodyMedium, color = ink,
             modifier = Modifier.padding(top = 4.dp).testTag("word-parse"))
         t.note?.let {
-            Text(markup(it), style = MaterialTheme.typography.bodyMedium, color = ink,
-                modifier = Modifier.padding(top = 6.dp).testTag("word-note"))
+            Column(Modifier.padding(top = 6.dp).testTag("word-note")) {
+                StudyText(it, translations.note(it), style = MaterialTheme.typography.bodyMedium, color = ink,
+                    englishMarkup = true)
+            }
         }
     }
 }
