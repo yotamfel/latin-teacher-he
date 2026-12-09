@@ -127,6 +127,7 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
             }
         }
 
+        val translations = LocalHebrewContent.current
         SectionTitle(stringResource(R.string.drill_title))
         val tables = content.paradigms.values.filter { progress.unlockAll || it.unit <= progress.reached }
             .filter { p -> p.rows.any { row -> row.cells.any { it.item != null } } }
@@ -146,8 +147,10 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(p.title, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
-                        Text(p.caption, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        StudyText(p.title, translations.tableTitle(p.title),
+                            style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic))
+                        StudyText(p.caption, translations.tableLabel(p.caption),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
                 }

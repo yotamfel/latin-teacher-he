@@ -195,6 +195,22 @@ class AppWalkthroughTest {
     }
 
     @Test
+    @Config(qualifiers = "w320dp-h640dp-480dpi")
+    fun hebrewCardAndParadigmInLargeText() {
+        waitForTag("profile")
+        val vm = vm()
+        rule.runOnIdle {
+            vm.setLearningLanguage(LearningLanguage.HEBREW)
+            vm.open(Screen.Cards(0))
+        }
+        rule.onNodeWithTag("card-next").performClick()
+        rule.onNodeWithText("נטייה ראשונה").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("אתה ליצן.").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Scurra es.").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("You are a buffoon.").assertDoesNotExist()
+    }
+
+    @Test
     fun readerTranslationAndQuestionsUseHebrew() {
         waitForTag("profile")
         val vm = vm()

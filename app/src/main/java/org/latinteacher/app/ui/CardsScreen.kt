@@ -77,7 +77,8 @@ fun CardsScreen(content: Content, unit: CourseUnit, onDone: () -> Unit, onClose:
 @Composable
 fun CardBody(content: Content, card: Card) {
     val language = LocalLearningLanguage.current
-    val hebrew = LocalHebrewContent.current.card(content.units[card.unit].id, card.title)
+    val translations = LocalHebrewContent.current
+    val hebrew = translations.card(content.units[card.unit].id, card.title)
     val hebrewOnly = hebrew?.takeIf { language == LearningLanguage.HEBREW }
     val titleStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
     val titleModifier = Modifier.padding(bottom = 8.dp).heading().testTag("card-title")
@@ -104,8 +105,11 @@ fun CardBody(content: Content, card: Card) {
             ) {
                 Text(latin(block.latin), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer)
-                Text(block.english, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer)
+                StudyText(
+                    block.english, block.sentenceId?.let { translations.translations(it).firstOrNull() },
+                    style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
                 Text(block.citation, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f))
                 if (block.note.isNotEmpty()) {

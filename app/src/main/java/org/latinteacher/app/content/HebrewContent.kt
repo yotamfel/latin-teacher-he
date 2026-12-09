@@ -14,6 +14,9 @@ class HebrewContent(
     private val passageTitles: Map<String, String> = emptyMap(),
     private val passageIntroductions: Map<String, String> = emptyMap(),
     private val questions: Map<String, Map<String, HebrewQuestion>> = emptyMap(),
+    private val tableTitles: Map<String, String> = emptyMap(),
+    private val tableLabels: Map<String, String> = emptyMap(),
+    private val tableMeanings: Map<String, String> = emptyMap(),
 ) {
     fun card(unit: String, title: String): String? = cards[unit]?.get(title)
 
@@ -32,6 +35,9 @@ class HebrewContent(
     fun passageIntro(id: String): String? = passageIntroductions[id]
 
     fun question(passage: String, englishQuestion: String): HebrewQuestion? = questions[passage]?.get(englishQuestion)
+    fun tableTitle(english: String): String? = tableTitles[english]
+    fun tableLabel(english: String): String? = tableLabels[english]
+    fun tableMeaning(english: String): String? = tableMeanings[english]
 
     fun explanationLabel(key: String): String? = explanations[key]?.substringBefore('|')?.takeIf { it.isNotBlank() }
 
@@ -57,6 +63,9 @@ class HebrewContent(
                 passageTitles = readTsv(assets, "passages-he.tsv"),
                 passageIntroductions = readTsv(assets, "passage-intros-he.tsv"),
                 questions = readQuestions(assets),
+                tableTitles = readTsv(assets, "table-titles-he.tsv"),
+                tableLabels = readTsv(assets, "table-labels-he.tsv"),
+                tableMeanings = readTsv(assets, "table-meanings-he.tsv"),
             )
         }
 

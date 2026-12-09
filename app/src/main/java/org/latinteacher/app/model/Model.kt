@@ -15,7 +15,13 @@ sealed interface Block {
     data class Para(val text: String) : Block
     data class Item(val text: String) : Block
     data class Table(val id: String) : Block
-    data class Example(val latin: String, val english: String, val citation: String, val note: String) : Block
+    data class Example(
+        val latin: String,
+        val english: String,
+        val citation: String,
+        val note: String,
+        val sentenceId: Int? = null,
+    ) : Block
 }
 
 data class Card(val unit: Int, val n: Int, val title: String, val blocks: List<Block>)

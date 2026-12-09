@@ -111,6 +111,40 @@ class HebrewContentTest(unittest.TestCase):
             else:
                 self.assertEqual(label, "")
 
+    def test_card_examples_point_to_their_translated_sentences(self):
+        translations = translation_rows("sentences-he.tsv")
+        with closing(sqlite3.connect(ASSETS / "content.db")) as db:
+            sentences = dict(db.execute("select id, translation from sentence"))
+            for (body,) in db.execute("select body from card"):
+                for block in json.loads(body):
+                    if block["t"] == "ex":
+                        self.assertEqual(block["en"], sentences[block["sentence"]])
+                        self.assertIn(str(block["sentence"]), translations)
+
+    def test_paradigm_translations_match_the_source(self):
+        with closing(sqlite3.connect(ASSETS / "content.db")) as db:
+            titles, labels, meanings = set(), set(), set()
+            for title, caption, columns, rows in db.execute("select title, caption, cols, rows from paradigm"):
+                titles.add(title)
+                labels.add(caption)
+                labels.update(json.loads(columns))
+                for row in json.loads(rows):
+                    labels.add(row["label"])
+                    meanings.update(cell["meaning"] for cell in row["cells"])
+        latin_titles = {"amaturus sum", "eo, fero, fio", "laudandus sum", "odi, memini, coepi", "volo, nolo, malo"}
+        latin_labels = {
+            "ager", "amo, amare", "animal", "audio", "audio, audire", "capio", "capio, capere", "dies",
+            "duco", "duco, ducere", "eo", "exercitus", "fero", "fio", "fortior", "habeo", "habeo, habere",
+            "malo", "mitto, mittere", "nolo", "possum", "puer", "scio, scire", "sum", "sum, esse", "volo",
+        }
+        for name, expected in [
+            ("titles", titles - latin_titles), ("labels", labels - latin_labels), ("meanings", meanings),
+        ]:
+            translations = translation_rows(f"table-{name}-he.tsv")
+            self.assertEqual(translations.keys(), expected - {""})
+            for text in translations.values():
+                self.assertRegex(text, HEBREW)
+
     def test_reading_questions_and_choice_keys_match_the_course(self):
         questions = json.loads(
             (ASSETS / "questions-he.json").read_text(encoding="utf8"),

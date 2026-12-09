@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -87,47 +86,6 @@ internal fun explanationLabel(explanation: Explanation?, fallback: String): Stri
 @Composable
 internal fun explanationText(explanation: Explanation): String =
     learningText(explanation.text, LocalHebrewContent.current.explanationText(explanation.key))
-
-private val tableLabels = mapOf(
-    "Nominative" to R.string.case_nom,
-    "Genitive" to R.string.case_gen,
-    "Dative" to R.string.case_dat,
-    "Accusative" to R.string.case_acc,
-    "Ablative" to R.string.case_abl,
-    "Vocative" to R.string.case_voc,
-    "Locative" to R.string.case_loc,
-    "Singular" to R.string.number_sg,
-    "Plural" to R.string.number_pl,
-    "Masculine" to R.string.gender_m,
-    "Feminine" to R.string.gender_f,
-    "Neuter" to R.string.gender_n,
-    "1st person" to R.string.number_person_1,
-    "2nd person" to R.string.number_person_2,
-    "3rd person" to R.string.number_person_3,
-    "1st person singular" to R.string.person_1sg,
-    "2nd person singular" to R.string.person_2sg,
-    "3rd person singular" to R.string.person_3sg,
-    "1st person plural" to R.string.person_1pl,
-    "2nd person plural" to R.string.person_2pl,
-    "3rd person plural" to R.string.person_3pl,
-    "Present" to R.string.tense_pres,
-    "Imperfect" to R.string.tense_impf,
-    "Future" to R.string.tense_fut,
-    "Perfect" to R.string.tense_perf,
-    "Pluperfect" to R.string.tense_plup,
-    "Future perfect" to R.string.tense_futp,
-    "Active" to R.string.voice_act,
-    "Passive" to R.string.voice_pass,
-    "Infinitive" to R.string.vform_inf,
-    "Imperative" to R.string.mood_imp,
-    "Positive" to R.string.degree_pos,
-    "Comparative" to R.string.degree_cmp,
-    "Superlative" to R.string.degree_sup,
-)
-
-@Composable
-internal fun tableLabel(english: String): String =
-    learningText(english, tableLabels[english]?.let { stringResource(it) })
 
 @Composable
 internal fun learningText(english: String, hebrew: String?): String {

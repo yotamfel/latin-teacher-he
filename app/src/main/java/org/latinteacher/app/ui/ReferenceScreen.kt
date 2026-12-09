@@ -153,8 +153,13 @@ private fun Grammar(vm: AppViewModel, content: Content, q: String) {
 
 @Composable
 private fun Tables(content: Content, q: String) {
-    val tables = remember(q) {
-        content.paradigms.values.filter { q.isEmpty() || q in (it.title + " " + it.caption).lowercase() }
+    val translations = LocalHebrewContent.current
+    val tables = remember(content, q, translations) {
+        content.paradigms.values.filter {
+            val source = "${it.title} ${it.caption}"
+            val hebrew = listOfNotNull(translations.tableTitle(it.title), translations.tableLabel(it.caption)).joinToString(" ")
+            q.isEmpty() || q in source.lowercase() || q in hebrew.lowercase()
+        }
     }
     if (tables.isEmpty()) return NoResults()
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {

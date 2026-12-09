@@ -151,6 +151,7 @@ fun ParadigmTable(
     active: Pair<Int, Int>? = null,
     onCell: ((Int, Int) -> Unit)? = null,
 ) {
+    val translations = LocalHebrewContent.current
     Column(
         modifier
             .fillMaxWidth()
@@ -158,27 +159,34 @@ fun ParadigmTable(
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(12.dp)
     ) {
-        Text(paradigm.title, style = MaterialTheme.typography.titleSmall, fontStyle = FontStyle.Italic)
-        Text(tableLabel(paradigm.caption), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        StudyText(paradigm.title, translations.tableTitle(paradigm.title),
+            style = MaterialTheme.typography.titleSmall.copy(fontStyle = FontStyle.Italic))
+        StudyText(paradigm.caption, translations.tableLabel(paradigm.caption),
+            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(Modifier.padding(top = 8.dp)) {
             Spacer(Modifier.weight(LABEL_WEIGHT))
             for (col in paradigm.cols) {
-                Text(tableLabel(col), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f).padding(vertical = 4.dp))
+                Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
+                    StudyText(col, translations.tableLabel(col),
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
+                }
             }
         }
         for ((r, row) in paradigm.rows.withIndex()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
-                Text(tableLabel(row.label), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(LABEL_WEIGHT).padding(end = 6.dp))
+                Column(Modifier.weight(LABEL_WEIGHT).padding(end = 6.dp)) {
+                    StudyText(row.label, translations.tableLabel(row.label), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 for ((c, cell) in row.cells.withIndex()) {
                     val key = r to c
                     Box(Modifier.weight(1f)) {
                         if (key in blank) {
                             val isActive = active == key
-                            val emptyCell = stringResource(R.string.cd_empty_cell, tableLabel(row.label),
-                                tableLabel(paradigm.cols.getOrElse(c) { "" }))
+                            val col = paradigm.cols.getOrElse(c) { "" }
+                            val emptyCell = stringResource(R.string.cd_empty_cell,
+                                learningText(row.label, translations.tableLabel(row.label)),
+                                learningText(col, translations.tableLabel(col)))
                             Text(
                                 text = blank[key]?.let(::latin) ?: AnnotatedString("      "),
                                 style = MaterialTheme.typography.bodyLarge,
@@ -201,7 +209,7 @@ fun ParadigmTable(
                             Column {
                                 Text(formText(cell.form), style = MaterialTheme.typography.bodyLarge)
                                 if (cell.meaning.isNotEmpty() && blank.isEmpty()) {
-                                    Text(cell.meaning, style = MaterialTheme.typography.labelSmall,
+                                    StudyText(cell.meaning, translations.tableMeaning(cell.meaning), style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
