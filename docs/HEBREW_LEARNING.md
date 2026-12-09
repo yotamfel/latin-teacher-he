@@ -16,9 +16,8 @@
 - [x] תרגום כל 3,029 משפטי התרגול בשבעת השלבים, עם חלופות כאשר שינוי גוף, מין או ניסוח אינו משנה את המשמעות. בדיקת הכיסוי דורשת תרגום לכל מזהה משפט במסד.
 - [x] הצגת תרגום עברי לכל 1,261 דוגמאות הכרטיסים באמצעות מזהי המשפטים הקיימים. כותרות, תוויות ו־513 פירושי תאים ייחודיים תורגמו ב־199 טבלאות. תוויות לטיניות נשמרו כלשונן.
 - [x] תרגום 32 כותרות ומבואות של קטעי הקריאה, 196 מקטעים בלטינית ו־162 שאלות הקריאה, כולל כל אפשרויות התשובה והמשוב.
-- [x] תרגום כל 738 הערות המילים הייחודיות בקורא וכל 268 ההערות הייחודיות לדוגמאות בכרטיסי שלבים 1–2.
-- [ ] להמשיך בתרגום הערות הדוגמאות בכרטיסים משלב 3. אנגלית משמשת גיבוי כשחסרה מקבילה עברית.
-- [ ] ביקורת דקדוקית מלאה לכל חומרי המקור והתרגומים הקודמים, ברמת פסקה, דוגמה ותרגום. בדיקת ההתאמה האוטומטית בודקת מפתחות ותוכן טקסטואלי, לא נכונות לשונית.
+- [x] תרגום כל 738 הערות המילים הייחודיות בקורא וכל 1,254 ההערות הייחודיות לדוגמאות בכרטיסים בשבעת השלבים. בדיקת הכיסוי דורשת תרגום לכל הערה ייחודית בשני המקורות.
+- [ ] ביקורת דקדוקית נוספת ברמת פסקה, דוגמה ותרגום. הורחבו כרטיסים קצרים שנמצאו בבדיקת השוואה לכל 276 הכרטיסים, למשל בכרטיסי הסביל, הדפוננטיים, שלוש צורות המקור ויחסת המקום. נותרה קריאה עצמאית, שיטתית, של כל הניסוחים. בדיקת ההתאמה האוטומטית בודקת מפתחות ותוכן טקסטואלי, לא נכונות לשונית.
 - [x] בדיקה מדומה בכרטיס עם עברית, לטינית וטבלה ברוחב 320dp ובהגדלת גופן ל־150%.
 - [ ] בדיקת תצוגה והתקנה בפועל על מכשיר Android.
 
@@ -56,7 +55,7 @@ python -m unittest discover -s pipeline/tests
 - [Allen & Greenough, §§ 477–478, עבר מוקדם ועתיד מושלם](https://dcc.dickinson.edu/pl/grammar/latin/pluperfect-and-future-perfect-tenses). בעתיד מושלם גם גוף שלישי רבים שונה מן העתיד של `sum`.
 - [Allen & Greenough, דרך התילוי](https://dcc.dickinson.edu/ar/grammar/latin/subjunctive-mood) ו[פסוקיות שם (§§ 561 ואילך)](https://dcc.dickinson.edu/grammar/latin/substantive-clauses). בקלאסית יש הבדל בין `ne` של תכלית שלילית, `ut non` של תוצאה, ו־`ne` בפסוקית החשש.
 - [Allen & Greenough, תנאי](https://dcc.dickinson.edu/grammar/latin/conditional-sentences), [גרונד, גרונדיב וסופין](https://dcc.dickinson.edu/grammar/latin/noun-and-adjective-forms-verb) ו[מבע עקיף](https://dcc.dickinson.edu/grammar/latin/declamatory-sentences-indirect-discourse).
-- [Allen & Greenough, המהדורה המודפסת, § 616](https://upload.wikimedia.org/wikipedia/commons/d/dd/Allen_and_Greenough%27s_New_Latin_grammar_for_schools_and_colleges%2C_founded_on_comparative_grammar%3B_%28IA_allengreenoughsn00alleiala%29.pdf#page=431). למדד השורה האלגית נעזרנו בפרק המקורי, כיוון ש[המהדורה של Dickinson משמיטה את סעיפים 607–629](https://dcc.dickinson.edu/grammar/latin/credits-and-reuse).
+- [Allen & Greenough, המהדורה המודפסת, § 616](https://upload.wikimedia.org/wikipedia/commons/d/dd/Allen_and_Greenough%27s_New_Latin_grammar_for_schools_and_colleges%2C_founded_on_comparative_grammar%3B_%28IA_allengreenoughsn00alleiala%29.pdf#page=431). למשקל השורה האלגית נעזרנו בפרק המקורי, כיוון ש[המהדורה של Dickinson משמיטה את סעיפים 607–629](https://dcc.dickinson.edu/grammar/latin/credits-and-reuse).
 
 ## מונחים
 
