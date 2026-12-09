@@ -297,7 +297,7 @@ private fun WordPanel(content: Content, t: Token) {
     ) {
         val ink = MaterialTheme.colorScheme.onSecondaryContainer
         Text(latin(word?.headword ?: t.form), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = ink)
-        if (word != null) Text(word.gloss, style = MaterialTheme.typography.bodyLarge, color = ink)
+        if (word != null) WordGloss(word.lemma, word.gloss, MaterialTheme.typography.bodyLarge, ink)
         if (enclitic != null) {
             Text(markup(stringResource(R.string.word_with_enclitic, t.form.dropLast(t.enclitic.length - 1), t.enclitic, enclitic.gloss)),
                 style = MaterialTheme.typography.bodyMedium, color = ink)

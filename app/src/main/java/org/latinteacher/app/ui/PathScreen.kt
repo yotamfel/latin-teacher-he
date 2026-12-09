@@ -188,7 +188,8 @@ private fun UnitRow(unit: CourseUnit, progress: ProgressSnapshot, unlocked: Bool
             )
         }
         Column(Modifier.weight(1f)) {
-            Text(unit.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            StudyText(unit.title, LocalHebrewContent.current.unitTitle(unit.id),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
             Text(if (unlocked) unit.summary else stringResource(R.string.locked_hint),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (placedOut) {

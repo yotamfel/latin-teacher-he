@@ -41,10 +41,10 @@ fun UnitScreen(vm: AppViewModel, content: Content, unit: CourseUnit) {
         Column(Modifier.padding(horizontal = 20.dp)) {
             Text(stringResource(R.string.unit_number, unit.n + 1), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary)
-            Text(unit.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                modifier = Modifier.heading())
-            Text(unit.summary, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            StudyText(unit.title, LocalHebrewContent.current.unitTitle(unit.id), Modifier.heading(),
+                MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold))
+            StudyText(unit.summary, LocalHebrewContent.current.unitSummary(unit.id), Modifier.padding(top = 4.dp),
+                MaterialTheme.typography.bodyMedium, MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(18.dp))
 
             Row(

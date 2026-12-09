@@ -2,6 +2,8 @@ package org.latinteacher.app.ui
 
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -59,6 +62,21 @@ fun ProfileScreen(vm: AppViewModel, content: Content) {
             }
 
             Section(stringResource(R.string.settings))
+            Text(stringResource(R.string.learning_language), style = MaterialTheme.typography.titleSmall)
+            Column(Modifier.selectableGroup()) {
+                for (mode in LearningLanguage.entries) {
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .selectable(vm.language == mode, role = Role.RadioButton) { vm.setLearningLanguage(mode) }
+                            .padding(vertical = 14.dp).testTag("language-${mode.key}"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        RadioButton(selected = vm.language == mode, onClick = null)
+                        Text(stringResource(mode.label))
+                    }
+                }
+            }
             // the whole row is the switch: its label is read with it, and all of it can be tapped
             Row(verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.toggleable(progress.unlockAll, role = Role.Switch) { vm.setUnlockAll(it) }.testTag("unlock-all")) {

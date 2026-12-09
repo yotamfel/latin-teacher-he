@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.latinteacher.app.content.ContentStore
+import org.latinteacher.app.content.HebrewContent
 import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.GapExercise
 import org.latinteacher.app.exercise.Grade
@@ -140,6 +141,10 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     var content by mutableStateOf<Content?>(null)
         private set
+    var hebrew by mutableStateOf(HebrewContent())
+        private set
+    var language by mutableStateOf(LearningLanguage.ENGLISH)
+        private set
     var loadError by mutableStateOf<String?>(null)
         private set
     var progress by mutableStateOf(ProgressSnapshot())
@@ -155,8 +160,14 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         saved.setSavedStateProvider(KEPT) { Bundle().apply { lessonToKeep()?.let { putString(KEPT, it) } } }
         viewModelScope.launch {
             try {
-                val (loaded, snapshot) = withContext(Dispatchers.IO) { ContentStore.load(getApplication()) to readProgress() }
+                val (loaded, snapshot, translations) = withContext(Dispatchers.IO) {
+                    val context = getApplication<Application>()
+                    Triple(ContentStore.load(context), readProgress(),
+                        HebrewContent.load(context.assets) to LearningLanguage.fromKey(store.setting(LANGUAGE, "en")))
+                }
                 progress = snapshot
+                hebrew = translations.first
+                language = translations.second
                 takeUpLesson(loaded)
                 content = loaded
             } catch (e: Exception) {
@@ -229,7 +240,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     fun startLesson(unit: Int, lesson: Int) {
         val c = content ?: return
-        val exercises = LessonBuilder(c).build(unit, lesson)
+        val exercises = LessonBuilder(c).build(unit, lesson).map(::localizeTiles)
         if (exercises.isEmpty()) return
         session = LessonSession(Activity.LESSON, unit, lesson, exercises,
             firstTime = progress.times(unit, lesson) == 0, label = c.units[unit].title)
@@ -246,7 +257,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         var items = progress.reviewItems.filter { it.due <= today }.sortedBy { scheduler.strength(it, today) }
         if (items.isEmpty() && anyway) items = progress.reviewItems.sortedBy { scheduler.strength(it, today) }
         val unit = maxOf(progress.reached, 0)
-        val exercises = ReviewBuilder(c).build(items, unit, store.sentencesSeen())
+        val exercises = ReviewBuilder(c).build(items, unit, store.sentencesSeen()).map(::localizeTiles)
         if (exercises.isEmpty()) return
         session = LessonSession(Activity.REVIEW, unit, 0, exercises, firstTime = true, label = "")
         open(Screen.Lesson)
@@ -398,6 +409,17 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         progress = readProgress()
     }
 
+    fun setLearningLanguage(mode: LearningLanguage) {
+        store.setSetting(LANGUAGE, mode.key)
+        language = mode
+    }
+
+    private fun localizeTiles(exercise: Exercise): Exercise {
+        if (language == LearningLanguage.ENGLISH || exercise !is TilesExercise) return exercise
+        val answer = hebrew.translations(exercise.sentence.id).firstOrNull() ?: return exercise
+        return exercise.copy(bank = answer.split(' ').shuffled(), hebrewAnswer = answer)
+    }
+
     fun setUnlockAll(on: Boolean) {
         store.setSetting("unlock_all", if (on) "1" else "0")
         progress = readProgress()
@@ -428,5 +450,6 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     private companion object {
         /** The name under which Android keeps the lesson in hand. */
         const val KEPT = "lesson"
+        const val LANGUAGE = "learning_language"
     }
 }

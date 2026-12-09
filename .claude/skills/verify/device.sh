@@ -20,7 +20,7 @@
 # has, wait_for, texts and tapt see only what the app itself shows: never the home screen, the keyboard
 # or a system dialog. So a tap aimed at a text cannot land in another app.
 
-PKG=org.latinteacher.app
+PKG=org.latinteacher.app.he
 # In Git Bash the root is given as C:/..., because adb and aapt2 are Windows programs and the line after
 # this one stops Git Bash from translating paths for them.
 VERIFY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && { pwd -W 2>/dev/null || pwd; })"

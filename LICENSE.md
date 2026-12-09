@@ -4,8 +4,8 @@ This repository holds four kinds of thing, and each has its own terms.
 
 | Part | Where | Licence |
 |---|---|---|
-| The software | `app/` (except `app/src/main/assets/content.db`), `pipeline/`, `tools/`, the build files | MIT, below |
-| The course | `content/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| The software | `app/` (except the course assets listed below), `pipeline/`, `tools/`, the build files | MIT, below |
+| The course | `content/`, the Hebrew translation assets in `app/src/main/assets/`, and the course's own writing inside `app/src/main/assets/content.db`: grammar explanations, translations, notes, questions, dictionary entries | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | The documents | `README.md`, `docs/` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Texts and data made by others | `corpus/`, and what comes from them inside `content.db` | Each keeps its own licence: see "The work of others" |
 
@@ -45,6 +45,11 @@ Copyright (c) 2026 Shmuel Shmuel
 The course and the documents are offered under the Creative Commons
 Attribution-NonCommercial-ShareAlike 4.0 International licence. The full text
 is at <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
+
+Cicero: Learn Latin, conceived and directed by Shmuel Shmuel; the course
+written by Claude, an AI model made by Anthropic. This adaptation adds
+Hebrew translations and a language setting.
+[Original repository](https://github.com/shmuelsh23a/Latin_Teacher).
 
 You may copy and adapt them for any non-commercial purpose, teaching and
 research included, if you:

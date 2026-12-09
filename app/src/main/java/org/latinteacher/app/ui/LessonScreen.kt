@@ -45,6 +45,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.latinteacher.app.R
 import org.latinteacher.app.exercise.BuildExercise
+import org.latinteacher.app.exercise.Checker
 import org.latinteacher.app.exercise.Exercise
 import org.latinteacher.app.exercise.FindExercise
 import org.latinteacher.app.exercise.ScanExercise
@@ -125,6 +126,8 @@ private fun ExerciseHost(
     onOpenCards: (Int) -> Unit,
 ) {
     val result = answer.result
+    val mode = LocalLearningLanguage.current
+    val translations = LocalHebrewContent.current
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
             when (ex) {
@@ -168,7 +171,11 @@ private fun ExerciseHost(
                     Button(
                         onClick = {
                             // the course's own words need no judging; anything else the learner compares
-                            if (answer.check(ex)) {
+                            val hebrew = translations.translations(ex.sentence.id)
+                            val correctInHebrew = mode != LearningLanguage.ENGLISH &&
+                                Checker.hebrewTranslation(hebrew, answer.typed)
+                            val allowEnglish = mode != LearningLanguage.HEBREW || hebrew.isEmpty()
+                            if (correctInHebrew || (allowEnglish && answer.check(ex))) {
                                 answer.result = true
                                 onAnswered(true, Grader.translation(content, ex.sentence, true))
                             } else {
@@ -235,11 +242,11 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             if (t.role.isNotEmpty()) lines += t.role.replaceFirstChar { it.uppercase() } + "."
             val explanation = content.explanations[explainKey(ex.kind, ex.answer, t)]
             // what a case is doing is the lesson itself, so it is said after a right answer too
-            if (correct && ex.kind == QuestionKind.USE) explanation?.let { lines += it.text }
+            if (correct && ex.kind == QuestionKind.USE) explanation?.let { lines += explanationText(it) }
             if (!correct) {
                 explanation?.let {
-                    if (ex.kind == QuestionKind.USE) lines += stringResource(R.string.use_answer, it.label ?: ex.answer)
-                    lines += it.text
+                    if (ex.kind == QuestionKind.USE) lines += stringResource(R.string.use_answer, explanationLabel(it, ex.answer))
+                    lines += explanationText(it)
                     linkUnit = minOf(it.unit, ex.sentence.unit)   // never a unit the learner has not reached
                 }
             }
@@ -251,13 +258,19 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             if (t.role.isNotEmpty()) lines += t.role.replaceFirstChar { it.uppercase() } + "."
             if (!correct) {
                 t.formKey?.let { key -> content.explanations[org.latinteacher.app.exercise.Forms.explainKey(key)] }?.let {
-                    lines += it.text
+                    lines += explanationText(it)
                     linkUnit = minOf(it.unit, ex.sentence.unit)   // never a unit the learner has not reached
                 }
             }
         }
         is TilesExercise -> {
-            if (!correct) lines += stringResource(R.string.tiles_answer, ex.sentence.translation)
+            if (!correct || (ex.hebrewAnswer != null && LocalLearningLanguage.current == LearningLanguage.BILINGUAL)) {
+                val mode = LocalLearningLanguage.current
+                ex.hebrewAnswer?.let { lines += stringResource(R.string.tiles_answer, it) }
+                if (ex.hebrewAnswer == null || mode == LearningLanguage.BILINGUAL) {
+                    lines += stringResource(R.string.tiles_answer, ex.sentence.translation)
+                }
+            }
             lines += ex.sentence.citation
         }
         is FindExercise -> {
@@ -294,7 +307,7 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
                     else -> ex.token.formKey?.let { org.latinteacher.app.exercise.Forms.explainKey(it) }
                 }
                 content.explanations[key]?.let {
-                    lines += it.text
+                    lines += explanationText(it)
                     linkUnit = minOf(it.unit, ex.sentence.unit)
                 }
             }
@@ -326,19 +339,19 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
             lines += ex.sentence.citation
             if (!correct) {
                 content.explanations[if (ex.verse.metre == "pentameter") "scan.pent" else "scan.hex"]?.let {
-                    lines += it.text
+                    lines += explanationText(it)
                     linkUnit = minOf(it.unit, ex.sentence.unit)
                 }
             }
         }
         is SyllableExercise -> {
             val syllable = ex.verse.syllables[ex.syllable]
-            val labels = ex.answers.mapNotNull { content.explanations["syll.$it"]?.label }
+            val labels = ex.answers.map { explanationLabel(content.explanations["syll.$it"], it) }
             lines += stringResource(R.string.syll_answer, ex.sentence.text.substring(syllable.start, syllable.end),
                 labels.joinToString(stringResource(R.string.syll_and)))
             if (!correct) {
                 content.explanations["syll.${ex.answers.first()}"]?.let {
-                    lines += it.text
+                    lines += explanationText(it)
                     linkUnit = minOf(it.unit, ex.sentence.unit)
                 }
             }

@@ -44,6 +44,10 @@ fun SourcesScreen(vm: AppViewModel, content: Content) {
                 modifier = Modifier.heading().testTag("sources-title"))
             Part(stringResource(R.string.sources_makers))
             Paragraph(stringResource(R.string.sources_makers_text), Modifier.testTag("makers"))
+            Paragraph(stringResource(R.string.hebrew_adaptation))
+            TextButton(onClick = { runCatching { links.openUri("https://github.com/shmuelsh23a/Latin_Teacher") } }) {
+                Text(stringResource(R.string.upstream_repository))
+            }
 
             Paragraph(stringResource(R.string.sources_intro))
 

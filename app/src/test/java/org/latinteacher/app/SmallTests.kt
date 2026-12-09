@@ -41,6 +41,20 @@ class SmallTests {
     }
 
     @Test
+    fun hebrewTranslationsAcceptCuratedVariantsAndNiqqud() {
+        val references = listOf("עכשיו אני מבין.", "כעת הבנתי.")
+        assertTrue(Checker.hebrewTranslation(references, "עַכְשָׁיו אֲנִי מֵבִין!"))
+        assertTrue(Checker.hebrewTranslation(references, "כעת הבנתי"))
+        assertFalse(Checker.hebrewTranslation(references, "כעת לא הבנתי"))
+        assertFalse(Checker.hebrewTranslation(references, "  ! "))
+        val sentence = Sentence(1, 0, 0, "Iam teneo.", "Now I understand.", emptyList(),
+            listOf("Now", "I", "understand"), "Cicero", emptyList())
+        val tiles = TilesExercise(sentence, listOf("מבין", "עכשיו", "אני"), references.first())
+        assertTrue(Checker.tiles(tiles, listOf("עכשיו", "אני", "מבין")))
+        assertFalse(Checker.tiles(tiles, sentence.tiles))
+    }
+
+    @Test
     fun aPlacementTestOpensTheUnitsItPassed() {
         val units = (0..5).map { CourseUnit(it, "u$it", 1 + it / 2, "t", "s", "r", lessons = 2) }
         val p = ProgressSnapshot(placed = 4)

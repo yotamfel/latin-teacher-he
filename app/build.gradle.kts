@@ -25,7 +25,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.latinteacher.app"
+        applicationId = "org.latinteacher.app.he"
         minSdk = 26
         targetSdk = 36
         versionCode = 22
@@ -78,7 +78,7 @@ android {
                 it.dependsOn(copyRobolectricSdk)
                 it.systemProperty("robolectric.offline", "true")
                 it.systemProperty("robolectric.dependency.dir", robolectricSdkDir.get().asFile.path)
-                it.systemProperty("roborazzi.test.record", "true")
+                it.systemProperty("roborazzi.test.record", providers.gradleProperty("recordScreens").getOrElse("true"))
                 it.systemProperty("a11y.strict", providers.gradleProperty("a11yStrict").getOrElse("true"))
                 it.maxHeapSize = "2g"
             }

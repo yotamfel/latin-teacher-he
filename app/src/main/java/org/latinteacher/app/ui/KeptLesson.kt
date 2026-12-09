@@ -179,7 +179,12 @@ internal object KeptLesson {
                 put("is", "gap"); put("sentence", ex.sentence.id); put("token", ex.tokenIndex)
                 put("options", JSONArray(ex.options)); put("answer", ex.answer)
             }
-            is TilesExercise -> { put("is", "tiles"); put("sentence", ex.sentence.id); put("bank", JSONArray(ex.bank)) }
+            is TilesExercise -> {
+                put("is", "tiles")
+                put("sentence", ex.sentence.id)
+                put("bank", JSONArray(ex.bank))
+                ex.hebrewAnswer?.let { put("hebrewAnswer", it) }
+            }
             is TranslateExercise -> { put("is", "translate"); put("sentence", ex.sentence.id) }
             is PassageExercise -> {
                 put("is", "passage"); put("passage", ex.passage.id); put("question", ex.question.n)
@@ -223,7 +228,8 @@ internal object KeptLesson {
                     o.getString("answer"), if (o.has("partner")) token(s, "partner") else null)
             }
             "gap" -> sentence().let { s -> GapExercise(s, token(s), o.getJSONArray("options").strings(), o.getString("answer")) }
-            "tiles" -> TilesExercise(sentence(), o.getJSONArray("bank").strings())
+            "tiles" -> TilesExercise(sentence(), o.getJSONArray("bank").strings(),
+                o.optString("hebrewAnswer").takeIf { it.isNotEmpty() })
             "translate" -> TranslateExercise(sentence())
             "passage" -> {
                 val passage = content.passages.first { it.id == o.getString("passage") }

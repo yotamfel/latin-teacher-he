@@ -1,5 +1,6 @@
 package org.latinteacher.app.ui
 
+import android.content.res.Configuration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
@@ -26,17 +27,38 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import org.latinteacher.app.R
+import java.util.Locale
 
 @Composable
-fun LatinApp(vm: AppViewModel) = CompositionLocalProvider(LocalAppLife provides vm.life) { LatinScreens(vm) }
+fun LatinApp(vm: AppViewModel) {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val locale = vm.language.locale
+    val localized = remember(context, configuration, locale) {
+        context.createConfigurationContext(Configuration(configuration).apply { setLocale(Locale.forLanguageTag(locale)) })
+    }
+    CompositionLocalProvider(
+        LocalAppLife provides vm.life,
+        LocalLearningLanguage provides vm.language,
+        LocalHebrewContent provides vm.hebrew,
+        LocalContext provides localized,
+        LocalConfiguration provides localized.resources.configuration,
+        LocalLayoutDirection provides LayoutDirection.Ltr,
+    ) { LatinScreens(vm) }
+}
 
 @Composable
 private fun LatinScreens(vm: AppViewModel) {

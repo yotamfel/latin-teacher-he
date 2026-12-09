@@ -14,13 +14,23 @@ object Checker {
             .replace(Regex("(?<![\\p{L}\\p{N}])'|'(?![\\p{L}\\p{N}])"), " ")
             .trim().replace(Regex("\\s+"), " ")
 
-    fun tiles(ex: TilesExercise, chosen: List<String>): Boolean = translation(ex.sentence, chosen.joinToString(" "))
+    fun tiles(ex: TilesExercise, chosen: List<String>): Boolean {
+        val written = chosen.joinToString(" ")
+        return ex.hebrewAnswer?.let { hebrewTranslation(listOf(it), written) } ?: translation(ex.sentence, written)
+    }
 
     /** Whether a translation is, word for word, one the course has. Anything else the learner judges. */
     fun translation(sentence: Sentence, written: String): Boolean {
         val given = normalise(written)
         return given.isNotEmpty() &&
             (given == normalise(sentence.translation) || sentence.alternatives.any { normalise(it) == given })
+    }
+
+    /** Ignore Hebrew vocalization and punctuation while leaving word boundaries and letters intact. */
+    fun hebrewTranslation(accepted: List<String>, written: String): Boolean {
+        fun normalizeHebrew(text: String) = normalise(text.replace(Regex("[\\u0591-\\u05BD\\u05BF\\u05C1\\u05C2\\u05C4\\u05C5\\u05C7]"), ""))
+        val given = normalizeHebrew(written)
+        return given.isNotEmpty() && accepted.any { normalizeHebrew(it) == given }
     }
 
     /**

@@ -45,8 +45,12 @@ data class GapExercise(
     val token: Token get() = sentence.tokens[tokenIndex]
 }
 
-/** The learner arranges English tiles to translate the sentence. */
-data class TilesExercise(val sentence: Sentence, val bank: List<String>) : Exercise
+/** The learner arranges tiles to translate the sentence. */
+data class TilesExercise(
+    val sentence: Sentence,
+    val bank: List<String>,
+    val hebrewAnswer: String? = null,
+) : Exercise
 
 /**
  * The learner writes a translation of their own, compares it with the course's, and says whether

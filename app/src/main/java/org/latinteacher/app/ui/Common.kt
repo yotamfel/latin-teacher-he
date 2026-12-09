@@ -95,16 +95,18 @@ fun LatinSentence(
         if (t != null) {
             val word = content.words[t.lemma]
             val enclitic = t.enclitic?.let { e -> content.words[e.removePrefix("-")] }
+            val gloss = glossFor(t.lemma, word?.gloss.orEmpty())
+            val encliticGloss = enclitic?.let { glossFor(it.lemma, it.gloss) }
             Text(
                 text = buildAnnotatedString {
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold, localeList = Latin)) { append(word?.headword ?: t.form) }
                     append("  ")
-                    append(word?.gloss ?: "")
+                    append(gloss)
                     if (enclitic != null) {
                         append("   ")
                         withStyle(SpanStyle(fontWeight = FontWeight.Bold, localeList = Latin)) { append(enclitic.headword) }
                         append("  ")
-                        append(enclitic.gloss)
+                        append(encliticGloss.orEmpty())
                     }
                 },
                 style = MaterialTheme.typography.bodyMedium,
@@ -157,17 +159,17 @@ fun ParadigmTable(
             .padding(12.dp)
     ) {
         Text(paradigm.title, style = MaterialTheme.typography.titleSmall, fontStyle = FontStyle.Italic)
-        Text(paradigm.caption, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(tableLabel(paradigm.caption), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(Modifier.padding(top = 8.dp)) {
             Spacer(Modifier.weight(LABEL_WEIGHT))
             for (col in paradigm.cols) {
-                Text(col, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+                Text(tableLabel(col), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f).padding(vertical = 4.dp))
             }
         }
         for ((r, row) in paradigm.rows.withIndex()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
-                Text(row.label, style = MaterialTheme.typography.bodySmall,
+                Text(tableLabel(row.label), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(LABEL_WEIGHT).padding(end = 6.dp))
                 for ((c, cell) in row.cells.withIndex()) {
@@ -175,7 +177,8 @@ fun ParadigmTable(
                     Box(Modifier.weight(1f)) {
                         if (key in blank) {
                             val isActive = active == key
-                            val emptyCell = stringResource(R.string.cd_empty_cell, row.label, paradigm.cols.getOrElse(c) { "" })
+                            val emptyCell = stringResource(R.string.cd_empty_cell, tableLabel(row.label),
+                                tableLabel(paradigm.cols.getOrElse(c) { "" }))
                             Text(
                                 text = blank[key]?.let(::latin) ?: AnnotatedString("      "),
                                 style = MaterialTheme.typography.bodyLarge,

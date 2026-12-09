@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Cicero</string>
+    <string name="app_name">Cicero Hebrew</string>
     <string name="load_error">The lessons could not be loaded: %1$s</string>
 
     <!-- Path -->
@@ -346,6 +346,12 @@
     <string name="daily_goal">Daily goal</string>
     <string name="goal_xp">%1$d XP</string>
     <string name="settings">Settings</string>
+    <string name="learning_language">Learning language</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_hebrew" translatable="false">עברית</string>
+    <string name="language_bilingual" translatable="false">English + עברית</string>
+    <string name="hebrew_adaptation">This adaptation adds Hebrew learning materials under CC BY-NC-SA 4.0.</string>
+    <string name="upstream_repository">Original Cicero repository</string>
     <string name="unlock_all">Open all units</string>
     <string name="unlock_all_hint">For learners who already know some Latin.</string>
     <string name="review_constructions">Review constructions and scansion</string>
@@ -364,6 +370,8 @@
 
     <!-- Translate freely -->
     <string name="q_translate">Write this in English</string>
+    <string name="q_translate_hebrew">Write this in Hebrew</string>
+    <string name="q_translate_either">Write this in English or Hebrew</string>
     <string name="translate_hint">Your translation</string>
     <string name="translate_compare">Compare</string>
     <string name="translate_reference">The course\'s translation</string>

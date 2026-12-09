@@ -108,14 +108,14 @@ fun PracticeScreen(vm: AppViewModel, content: Content) {
                     Column(Modifier.weight(1f)) {
                         if (word != null) {
                             Text(latin(word.headword), style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
-                            Text(word.gloss, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            WordGloss(word.lemma, word.gloss, MaterialTheme.typography.bodySmall, MaterialTheme.colorScheme.onSurfaceVariant)
                         } else {
                             val label = when {
                                 item.isWord -> item.name
-                                item.isUse -> content.explanations["use." + item.name]?.label ?: item.name
+                                item.isUse -> explanationLabel(content.explanations["use." + item.name], item.name)
                                 item.name == "scan.hex" -> stringResource(R.string.review_scan_hex)
                                 item.name == "scan.pent" -> stringResource(R.string.review_scan_pent)
-                                item.isVerse -> stringResource(R.string.review_syllable, content.explanations[item.name]?.label ?: item.name)
+                                item.isVerse -> stringResource(R.string.review_syllable, explanationLabel(content.explanations[item.name], item.name))
                                 else -> itemLabel(item.name)
                             }
                             Text(label, style = MaterialTheme.typography.bodyLarge)

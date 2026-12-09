@@ -1,5 +1,10 @@
 package org.latinteacher.app.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
+
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
@@ -145,7 +150,8 @@ private fun Prompt(text: String) {
 private fun Source(sentence: Sentence, translation: Boolean) {
     Column(Modifier.padding(top = 10.dp, bottom = 14.dp)) {
         if (translation) {
-            Text(sentence.translation, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
+            StudyText(sentence.translation, LocalHebrewContent.current.translations(sentence.id).firstOrNull(),
+                style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic),
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Text(sentence.citation, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -326,7 +332,7 @@ fun GapView(content: Content, ex: GapExercise, state: AnswerState, result: Boole
     LatinSentence(content, ex.sentence, gap = ex.token.n, filled = if (result == null) state.selected else ex.answer)
     Source(ex.sentence, translation = true)
     content.words[ex.token.lemma]?.let { word ->
-        Text(markup(stringResource(R.string.gap_word, word.headword, word.gloss)), style = MaterialTheme.typography.bodyMedium,
+        Text(markup(stringResource(R.string.gap_word, word.headword, glossFor(word.lemma, word.gloss))), style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 12.dp))
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -349,6 +355,15 @@ fun TilesView(content: Content, ex: TilesExercise, state: AnswerState, result: B
     Prompt(stringResource(R.string.q_tiles))
     LatinSentence(content, ex.sentence)
     Source(ex.sentence, translation = false)
+    val direction = if (ex.hebrewAnswer == null) LayoutDirection.Ltr else LayoutDirection.Rtl
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        TranslationTiles(ex, state, result)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TranslationTiles(ex: TilesExercise, state: AnswerState, result: Boolean?) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -375,7 +390,13 @@ fun TilesView(content: Content, ex: TilesExercise, state: AnswerState, result: B
  */
 @Composable
 fun TranslateView(content: Content, ex: TranslateExercise, state: AnswerState, result: Boolean?) {
-    Prompt(stringResource(R.string.q_translate))
+    val mode = LocalLearningLanguage.current
+    val hebrew = LocalHebrewContent.current.translations(ex.sentence.id)
+    Prompt(stringResource(when {
+        hebrew.isEmpty() || mode == LearningLanguage.ENGLISH -> R.string.q_translate
+        mode == LearningLanguage.HEBREW -> R.string.q_translate_hebrew
+        else -> R.string.q_translate_either
+    }))
     LatinSentence(content, ex.sentence)
     Source(ex.sentence, translation = false)
     val open = result == null && !state.comparing
@@ -386,16 +407,25 @@ fun TranslateView(content: Content, ex: TranslateExercise, state: AnswerState, r
         readOnly = !open,                 // kept as written, and still easy to read, beside the course's
         label = { Text(fieldName) },      // a label, not a description: a screen reader then still reads what was typed
         minLines = 2,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
         modifier = Modifier.fillMaxWidth().testTag("translation-input"),
     )
     if (!open) {
         Text(stringResource(R.string.translate_reference), style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 16.dp))
-        Text(ex.sentence.translation, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
-            modifier = Modifier.padding(top = 2.dp).testTag("reference"))
-        ex.sentence.alternatives.firstOrNull()?.let {
-            Text(stringResource(R.string.translate_or, it), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+        StudyText(ex.sentence.translation, hebrew.firstOrNull(),
+            Modifier.padding(top = 2.dp).testTag("reference"), MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic))
+        if (mode != LearningLanguage.HEBREW || hebrew.isEmpty()) {
+            ex.sentence.alternatives.firstOrNull()?.let {
+                Text(stringResource(R.string.translate_or, it), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+            }
+        }
+        if (mode != LearningLanguage.ENGLISH) {
+            hebrew.getOrNull(1)?.let {
+                HebrewText(stringResource(R.string.translate_or, it), Modifier.padding(top = 2.dp),
+                    MaterialTheme.typography.bodyMedium, MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }
@@ -469,7 +499,8 @@ fun FindView(ex: FindExercise, state: AnswerState, result: Boolean?) {
 @Composable
 fun BuildView(ex: BuildExercise, state: AnswerState, result: Boolean?) {
     Prompt(stringResource(R.string.q_build))
-    Text(ex.sentence.translation, style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("to-build"))
+    StudyText(ex.sentence.translation, LocalHebrewContent.current.translations(ex.sentence.id).firstOrNull(),
+        Modifier.testTag("to-build"), MaterialTheme.typography.titleLarge)
     Source(ex.sentence, translation = false)
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -528,6 +559,12 @@ fun TableView(ex: TableExercise, state: AnswerState, result: Boolean?) {
 @Composable
 fun PairsView(ex: PairsExercise, state: AnswerState) {
     Prompt(stringResource(R.string.q_pairs))
+    val mode = LocalLearningLanguage.current
+    val translations = LocalHebrewContent.current
+    val glosses = ex.pairs.entries.associate { (latin, english) ->
+        english to ex.keys[latin]?.let { translations.gloss(it)?.substringBefore(';') }
+    }
+    val repeated = glosses.values.filterNotNull().groupingBy { it }.eachCount()
 
     fun tryPair() {
         val la = state.pickedLatin
@@ -567,7 +604,13 @@ fun PairsView(ex: PairsExercise, state: AnswerState) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             for (en in ex.english) {
                 val done = state.matched.any { ex.pairs[it] == en }
-                Choice(en, selected = state.pickedEnglish == en, right = if (done) true else if (wrong?.second == en) false else null,
+                val he = glosses[en]
+                val label = when {
+                    mode == LearningLanguage.ENGLISH || he == null -> en
+                    mode == LearningLanguage.BILINGUAL || repeated[he] != 1 || he in ex.english -> "$he\n$en"
+                    else -> he
+                }
+                Choice(label, selected = state.pickedEnglish == en, right = if (done) true else if (wrong?.second == en) false else null,
                     enabled = !done, modifier = Modifier.fillMaxWidth().alpha(if (done) 0.5f else 1f).testTag("english-$en"),
                     verdictRoom = true) {
                     state.pickedEnglish = en
@@ -713,7 +756,7 @@ fun SyllableView(content: Content, ex: SyllableExercise, state: AnswerState, res
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (option in ex.options) {
             Choice(
-                label = content.explanations["syll.$option"]?.label ?: option,
+                label = explanationLabel(content.explanations["syll.$option"], option),
                 selected = state.selected == option,
                 right = when {
                     result == null -> null

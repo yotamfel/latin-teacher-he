@@ -54,7 +54,7 @@ fun optionLabel(content: Content, kind: QuestionKind, key: String): String = whe
     QuestionKind.INFINITIVE -> stringResource(R.string.infinitive_name, tenseName(key)).replaceFirstChar { it.uppercase() }
     QuestionKind.DEGREE -> degreeName(key).replaceFirstChar { it.uppercase() }
     QuestionKind.COMPOUND -> stringResource(R.string.compound_tense, tenseLabel(key)).replaceFirstChar { it.uppercase() }
-    QuestionKind.USE -> content.explanations["use.$key"]?.label ?: key
+    QuestionKind.USE -> explanationLabel(content.explanations["use.$key"], key)
     QuestionKind.CASE -> caseName(key)
     QuestionKind.NUMBER -> numberName(key)
     QuestionKind.PERSON -> stringResource(
@@ -174,7 +174,7 @@ private fun tenseOf(formKey: String): String =
 fun describe(content: Content, t: Token): String {
     val word = content.words[t.lemma]
     val head = word?.simple ?: t.lemma
-    val gloss = word?.shortGloss ?: ""
+    val gloss = glossFor(t.lemma, word?.shortGloss.orEmpty())
     if (t.vform == "sup") return stringResource(R.string.desc_supine, t.form, head, gloss)
     val key = t.formKey ?: return ""
     if (t.vform == "ger") return stringResource(R.string.desc_gerund, t.form, caseName(key.substringBefore(".")), head, gloss)

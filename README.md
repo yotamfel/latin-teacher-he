@@ -8,6 +8,10 @@ An Android app to learn and practise Latin: Duolingo-style lessons that teach
 the grammar explicitly and use real sentences and passages from classical
 authors.
 
+This branch adapts Cicero for Hebrew speakers. See the
+[Hebrew edition notes](docs/HEBREW_LEARNING.md) for coverage, licensing and
+installation, and the [original Cicero repository](https://github.com/shmuelsh23a/Latin_Teacher).
+
 Conceived and directed by Shmuel Shmuel. The app, the course and its
 translations were written by Claude, an AI model made by Anthropic, working
 to that direction. The texts, analyses and grammar it rests on are the work

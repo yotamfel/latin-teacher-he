@@ -52,6 +52,7 @@ import org.latinteacher.app.exercise.TilesExercise
 import org.latinteacher.app.extras.Extras
 import org.latinteacher.app.progress.ProgressStore
 import org.latinteacher.app.ui.AppViewModel
+import org.latinteacher.app.ui.LearningLanguage
 import org.latinteacher.app.ui.Screen
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -102,7 +103,9 @@ class AppWalkthroughTest {
 
     private fun shot(name: String) {
         rule.waitForIdle()
-        rule.onRoot().captureRoboImage("build/outputs/screens/$name.png")
+        if (System.getProperty("roborazzi.test.record") != "false") {
+            rule.onRoot().captureRoboImage("build/outputs/screens/$name.png")
+        }
         audit(name)
     }
 
@@ -161,6 +164,34 @@ class AppWalkthroughTest {
 
     private fun waitForTag(tag: String) {
         rule.waitUntil(20_000) { rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    fun learningLanguageChangesCardsAndPersists() {
+        waitForTag("profile")
+        val vm = vm()
+        val original = vm.content!!.cards.getValue(0).first().title
+        val hebrew = vm.hebrew.card("1.01", original)!!.substringBefore('\n')
+
+        rule.runOnIdle { vm.open(Screen.Cards(0)) }
+        rule.onNodeWithTag("card-title").assertTextEquals(original)
+        rule.runOnIdle { vm.back() }
+        rule.onNodeWithTag("profile").performClick()
+        rule.onNodeWithTag("language-he").performScrollTo().performClick()
+        rule.onNodeWithText("שפת הלימוד").assertExists()
+        rule.runOnIdle { vm.open(Screen.Cards(0)) }
+        rule.onNodeWithTag("card-title").assertTextEquals(hebrew)
+        rule.runOnIdle { vm.back() }
+        rule.onNodeWithTag("language-both").performScrollTo().performClick()
+        rule.runOnIdle { vm.open(Screen.Cards(0)) }
+        rule.onNodeWithTag("card-title").assertTextEquals(original)
+        rule.onNodeWithText(hebrew).assertExists()
+        rule.runOnIdle {
+            ProgressStore(rule.activity).use { store ->
+                assertEquals(LearningLanguage.BILINGUAL.key, store.setting("learning_language", ""))
+            }
+            assertEquals(LearningLanguage.BILINGUAL, vm.language)
+        }
     }
 
     /** Taps the tiles with these labels in order; a label used twice takes the next free tile. */

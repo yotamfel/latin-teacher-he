@@ -121,27 +121,31 @@ private fun NoResults() {
 
 @Composable
 private fun Grammar(vm: AppViewModel, content: Content, q: String) {
-    val units = remember(q) {
+    val translations = LocalHebrewContent.current
+    val units = remember(content, translations, q) {
         content.units.map { unit ->
-            unit to (content.cards[unit.n] ?: emptyList()).filter { q.isEmpty() || q in cardText(it) }
+            unit to (content.cards[unit.n] ?: emptyList()).filter {
+                q.isEmpty() || q in cardText(it) || q in translations.card(unit.id, it.title).orEmpty().lowercase()
+            }
         }.filter { it.second.isNotEmpty() }
     }
     if (units.isEmpty()) return NoResults()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
         for ((unit, cards) in units) {
-            Text(stringResource(R.string.unit_heading, unit.n + 1, unit.title),
+            Text(stringResource(R.string.unit_heading, unit.n + 1, unitTitle(unit)),
                 style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 2.dp))
             for (card in cards) {
-                Text(
-                    card.title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier
+                val hebrew = translations.card(unit.id, card.title)?.substringBefore('\n')
+                Column(
+                    Modifier
                         .fillMaxWidth()
                         .clickable { vm.open(Screen.RefCard(unit.n, card.n)) }
                         .padding(horizontal = 20.dp, vertical = 9.dp)
                         .testTag("ref-card-${unit.n}-${card.n}"),
-                )
+                ) {
+                    StudyText(card.title, hebrew, style = MaterialTheme.typography.bodyLarge)
+                }
             }
         }
     }
@@ -163,11 +167,15 @@ private fun sortKey(w: Word): String = w.simple.removePrefix("-").lowercase()
 
 @Composable
 private fun Dictionary(vm: AppViewModel, content: Content, q: String) {
-    val words = remember(q) {
+    val hebrew = LocalHebrewContent.current
+    val words = remember(content, hebrew, q) {
         val all = content.words.values.sortedBy(::sortKey)
         if (q.isEmpty()) all
         else all.filter { sortKey(it).startsWith(q) } +
-            all.filter { !sortKey(it).startsWith(q) && (q in it.headword.lowercase() || q in it.gloss.lowercase()) }
+            all.filter {
+                !sortKey(it).startsWith(q) &&
+                    (q in it.headword.lowercase() || q in it.gloss.lowercase() || q in hebrew.gloss(it.lemma).orEmpty())
+            }
     }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     if (words.isEmpty()) return NoResults()
@@ -186,7 +194,7 @@ private fun Dictionary(vm: AppViewModel, content: Content, q: String) {
                     .testTag("entry-${word.lemma}")
             ) {
                 Text(latin(word.headword), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-                Text(word.gloss, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                WordGloss(word.lemma, word.gloss, MaterialTheme.typography.bodyMedium, MaterialTheme.colorScheme.onSurfaceVariant)
                 if (open == word.lemma) WordDetail(vm, content, word)
             }
         }
@@ -206,7 +214,7 @@ private fun WordDetail(vm: AppViewModel, content: Content, word: Word) {
     ) {
         val ink = MaterialTheme.colorScheme.onSecondaryContainer
         Text(
-            text = content.units.getOrNull(word.unit)?.let { stringResource(R.string.word_from_unit, it.n + 1, it.title) }
+            text = content.units.getOrNull(word.unit)?.let { stringResource(R.string.word_from_unit, it.n + 1, unitTitle(it)) }
                 ?: stringResource(R.string.word_from_reading),
             style = MaterialTheme.typography.labelMedium, color = ink,
         )
@@ -247,7 +255,7 @@ fun RefCardScreen(vm: AppViewModel, content: Content, screen: Screen.RefCard) {
             Text(stringResource(R.string.back))
         }
         Column(Modifier.padding(horizontal = 20.dp)) {
-            Text(stringResource(R.string.unit_heading, unit.n + 1, unit.title),
+            Text(stringResource(R.string.unit_heading, unit.n + 1, unitTitle(unit)),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             CardBody(content, card)
             Text(stringResource(R.string.grammar_reference, unit.refs), style = MaterialTheme.typography.bodySmall,
