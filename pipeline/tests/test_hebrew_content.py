@@ -75,7 +75,7 @@ class HebrewContentTest(unittest.TestCase):
                         self.assertEqual(translations.keys(), keys)
                     if filename == "sentences-he.tsv":
                         translated_units = {str(row[0]) for row in db.execute(
-                            "select sentence.id from sentence join unit on sentence.unit = unit.n where unit.id <= '3.08'"
+                            "select sentence.id from sentence join unit on sentence.unit = unit.n where unit.stage <= 4"
                         )}
                         self.assertLessEqual(translated_units, translations.keys())
                     for value in translations.values():
