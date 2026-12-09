@@ -331,8 +331,11 @@ private fun Feedback(content: Content, ex: Exercise, correct: Boolean, onOpenCar
         is PairsExercise -> Unit
         is TranslateExercise -> lines += ex.sentence.citation
         is PassageExercise -> {
-            if (!correct) lines += stringResource(R.string.passage_answer, ex.answer)
-            lines += ex.question.why
+            val translation = LocalHebrewContent.current.question(ex.passage.id, ex.question.text)
+            if (!correct) {
+                lines += stringResource(R.string.passage_answer, learningText(ex.answer, translation?.options?.get(ex.answer)))
+            }
+            lines += learningText(ex.question.why, translation?.explanation)
         }
         is ScanExercise -> {
             lines += stringResource(R.string.scan_feet, ex.verse.feetText(ex.sentence.text))

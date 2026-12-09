@@ -52,6 +52,7 @@ import org.latinteacher.app.model.Token
 @Composable
 fun LibraryScreen(vm: AppViewModel, content: Content) {
     val progress = vm.progress
+    val hebrew = LocalHebrewContent.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp).testTag("library")) {
         TabTitle(stringResource(R.string.read_title))
         Text(stringResource(R.string.read_intro), style = MaterialTheme.typography.bodyMedium,
@@ -77,8 +78,10 @@ fun LibraryScreen(vm: AppViewModel, content: Content) {
                     .testTag("passage-${passage.id}")
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(passage.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f))
+                    Column(Modifier.weight(1f)) {
+                        StudyText(passage.title, hebrew.passageTitle(passage.id),
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
+                    }
                     if (open) {
                         Text(stringResource(if (read) R.string.passage_read_times else R.string.passage_new),
                             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -87,7 +90,7 @@ fun LibraryScreen(vm: AppViewModel, content: Content) {
                 Text(passage.citation, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
                 Text(
                     text = if (open) pluralStringResource(R.plurals.passage_words, passage.words, passage.words)
-                    else stringResource(R.string.passage_locked, passage.unit + 1, content.units[passage.unit].title),
+                    else stringResource(R.string.passage_locked, passage.unit + 1, unitTitle(content.units[passage.unit])),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp),
                 )
@@ -135,12 +138,14 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                 Text(stringResource(R.string.back))
             }
             Column(Modifier.padding(horizontal = 20.dp)) {
-                Text(passage.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.heading().testTag("passage-title"))
+                StudyText(passage.title, LocalHebrewContent.current.passageTitle(passage.id),
+                    Modifier.heading().testTag("passage-title"),
+                    MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold))
                 Text(passage.citation, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(markup(passage.intro), style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
+                StudyText(passage.intro, LocalHebrewContent.current.passageIntro(passage.id),
+                    Modifier.padding(top = 10.dp, bottom = 6.dp), MaterialTheme.typography.bodyMedium,
+                    englishMarkup = true)
                 Text(stringResource(R.string.reader_tap), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 14.dp))
 
@@ -154,7 +159,7 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                     Scansion(passage)
                     EnglishToggle(allEnglish) { allEnglish = !allEnglish }
                     if (allEnglish) {
-                        for (s in passage.sentences) English(s.translation)
+                        for (s in passage.sentences) ReadingTranslation(s)
                     }
                 } else if (passage.verse) {
                     // a poem keeps its lines, whatever the sentences do
@@ -168,14 +173,14 @@ fun ReaderScreen(vm: AppViewModel, content: Content, passage: Passage) {
                     for (line in lines) Words(line, selected, verse = true) { selected = if (selected == it) null else it }
                     EnglishToggle(allEnglish) { allEnglish = !allEnglish }
                     if (allEnglish) {
-                        for (s in passage.sentences) English(s.translation)
+                        for (s in passage.sentences) ReadingTranslation(s)
                     }
                 } else {
                     for ((i, s) in passage.sentences.withIndex()) {
                         Words(pieces(i, s), selected) { selected = if (selected == it) null else it }
                         val shown = i in english
                         EnglishToggle(shown) { if (shown) english.remove(i) else english.add(i) }
-                        if (shown) English(s.translation)
+                        if (shown) ReadingTranslation(s)
                         Spacer(Modifier.height(10.dp))
                     }
                 }
@@ -277,10 +282,12 @@ private fun Toggle(text: String, tag: String, onToggle: () -> Unit) {
 }
 
 @Composable
-private fun English(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic,
+private fun ReadingTranslation(sentence: ReadingSentence) {
+    StudyText(sentence.translation, LocalHebrewContent.current.readingTranslation(sentence.id),
+        Modifier.padding(start = 3.dp, bottom = 6.dp).testTag("english"),
+        style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 3.dp, bottom = 6.dp).testTag("english"))
+    )
 }
 
 /** What the tapped word is: its dictionary form and meaning, its form, and the note on it. */

@@ -17,8 +17,12 @@ import kotlin.random.Random
  * is marked. Constructions are an extra kind of item: a session made without them
  * is the session of words and forms.
  */
-class ReviewBuilder(private val content: Content, private val random: Random = Random.Default) {
-    private val lessons = LessonBuilder(content, random)
+class ReviewBuilder(
+    private val content: Content,
+    private val random: Random = Random.Default,
+    hebrewTranslation: (Int) -> String? = { null },
+) {
+    private val lessons = LessonBuilder(content, random, hebrewTranslation)
 
     /**
      * @param items what to ask about, the most urgent first

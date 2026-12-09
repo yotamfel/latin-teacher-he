@@ -194,6 +194,29 @@ class AppWalkthroughTest {
         }
     }
 
+    @Test
+    fun readerTranslationAndQuestionsUseHebrew() {
+        waitForTag("profile")
+        val vm = vm()
+        rule.runOnIdle {
+            vm.setLearningLanguage(LearningLanguage.HEBREW)
+            vm.setUnlockAll(true)
+            vm.open(Screen.Reader("john-1"))
+        }
+        rule.onNodeWithTag("passage-title").assertTextEquals("בראשית")
+        rule.onAllNodesWithTag("english-toggle")[0].performScrollTo().performClick()
+        rule.onNodeWithTag("english").assertTextContains("בראשית היה", substring = true)
+        rule.onNodeWithTag("finish-reading").performClick()
+        rule.waitForIdle()
+        val ex = vm.session!!.current as PassageExercise
+        val translated = vm.hebrew.question(ex.passage.id, ex.question.text)!!
+        val answer = ex.options.indexOf(ex.answer)
+        rule.onNodeWithTag("answer-$answer").assertTextContains(translated.options.getValue(ex.answer))
+            .performScrollTo().performClick()
+        rule.onNodeWithTag("check").performClick()
+        rule.onNodeWithText("נכון").assertExists()
+    }
+
     /** Taps the tiles with these labels in order; a label used twice takes the next free tile. */
     private fun tapTiles(labels: List<String>) {
         val used = HashMap<String, Int>()

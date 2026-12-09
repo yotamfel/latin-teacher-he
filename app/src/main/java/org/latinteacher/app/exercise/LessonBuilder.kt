@@ -14,7 +14,11 @@ import kotlin.random.Random
  * Only forms the learner has met by this unit are asked about or offered as
  * answers; which unit teaches what comes from the content database.
  */
-class LessonBuilder(private val content: Content, private val random: Random = Random.Default) {
+class LessonBuilder(
+    private val content: Content,
+    private val random: Random = Random.Default,
+    private val hebrewTranslation: (Int) -> String? = { null },
+) {
 
     private enum class Kind { TILES, PARSE, FIND, GAP, BUILD, NAME, TRANSLATE }
 
@@ -520,15 +524,19 @@ class LessonBuilder(private val content: Content, private val random: Random = R
 
     fun tiles(s: Sentence, unit: Int): TilesExercise? {
         if (s.tiles.size < 3) return null
-        val have = s.tiles.map { it.lowercase() }.toSet()
+        val hebrew = hebrewTranslation(s.id)
+        val words = hebrew?.split(' ') ?: s.tiles
+        val have = words.map { it.lowercase() }.toSet()
         val pool = content.sentences.asSequence()
             .filter { it.unit <= unit && it.id != s.id }
-            .flatMap { it.tiles }
+            .flatMap { other ->
+                if (hebrew == null) other.tiles else hebrewTranslation(other.id)?.split(' ').orEmpty()
+            }
             .filter { it.lowercase() !in have }
             .distinctBy { it.lowercase() }
             .toList()
-        val extra = pool.shuffled(random).take(if (s.tiles.size <= 4) 4 else 3)
-        return TilesExercise(s, (s.tiles + extra).shuffled(random))
+        val extra = pool.shuffled(random).take(if (words.size <= 4) 4 else 3)
+        return TilesExercise(s, (words + extra).shuffled(random), hebrewAnswer = hebrew)
     }
 
     // ---------------------------------------------------------------- match pairs

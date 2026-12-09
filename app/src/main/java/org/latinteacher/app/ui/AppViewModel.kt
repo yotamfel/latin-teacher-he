@@ -240,7 +240,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     fun startLesson(unit: Int, lesson: Int) {
         val c = content ?: return
-        val exercises = LessonBuilder(c).build(unit, lesson).map(::localizeTiles)
+        val exercises = LessonBuilder(c, hebrewTranslation = ::hebrewTranslation).build(unit, lesson)
         if (exercises.isEmpty()) return
         session = LessonSession(Activity.LESSON, unit, lesson, exercises,
             firstTime = progress.times(unit, lesson) == 0, label = c.units[unit].title)
@@ -257,7 +257,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         var items = progress.reviewItems.filter { it.due <= today }.sortedBy { scheduler.strength(it, today) }
         if (items.isEmpty() && anyway) items = progress.reviewItems.sortedBy { scheduler.strength(it, today) }
         val unit = maxOf(progress.reached, 0)
-        val exercises = ReviewBuilder(c).build(items, unit, store.sentencesSeen()).map(::localizeTiles)
+        val exercises = ReviewBuilder(c, hebrewTranslation = ::hebrewTranslation).build(items, unit, store.sentencesSeen())
         if (exercises.isEmpty()) return
         session = LessonSession(Activity.REVIEW, unit, 0, exercises, firstTime = true, label = "")
         open(Screen.Lesson)
@@ -414,11 +414,8 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         language = mode
     }
 
-    private fun localizeTiles(exercise: Exercise): Exercise {
-        if (language == LearningLanguage.ENGLISH || exercise !is TilesExercise) return exercise
-        val answer = hebrew.translations(exercise.sentence.id).firstOrNull() ?: return exercise
-        return exercise.copy(bank = answer.split(' ').shuffled(), hebrewAnswer = answer)
-    }
+    private fun hebrewTranslation(id: Int): String? =
+        if (language == LearningLanguage.ENGLISH) null else hebrew.translations(id).firstOrNull()
 
     fun setUnlockAll(on: Boolean) {
         store.setSetting("unlock_all", if (on) "1" else "0")

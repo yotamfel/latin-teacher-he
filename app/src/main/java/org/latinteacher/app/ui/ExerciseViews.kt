@@ -433,9 +433,11 @@ fun TranslateView(content: Content, ex: TranslateExercise, state: AnswerState, r
 /** A question on a passage, under the sentences of the passage that answer it. */
 @Composable
 fun PassageView(content: Content, ex: PassageExercise, state: AnswerState, result: Boolean?) {
-    Text(ex.passage.title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 4.dp))
-    Prompt(ex.question.text)
+    val hebrew = LocalHebrewContent.current
+    val translation = hebrew.question(ex.passage.id, ex.question.text)
+    StudyText(ex.passage.title, hebrew.passageTitle(ex.passage.id), Modifier.padding(top = 4.dp),
+        MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.primary)
+    Prompt(learningText(ex.question.text, translation?.prompt))
     for (i in ex.question.sentences) {
         val s = ex.passage.sentences.getOrNull(i) ?: continue
         // the reader's sentence, as the exercises know sentences: so its words can be tapped here too
@@ -447,7 +449,7 @@ fun PassageView(content: Content, ex: PassageExercise, state: AnswerState, resul
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for ((n, option) in ex.options.withIndex()) {
             Choice(
-                label = option,
+                label = learningText(option, translation?.options?.get(option)),
                 selected = state.selected == option,
                 right = mark(option, ex.answer, state.selected, result),
                 enabled = result == null,

@@ -61,6 +61,9 @@ class HebrewContentTest(unittest.TestCase):
                 ("glossary-he.tsv", "select lemma from word"),
                 ("units-he.tsv", "select id from unit"),
                 ("units-summary-he.tsv", "select id from unit"),
+                ("passages-he.tsv", "select id from passage"),
+                ("passage-intros-he.tsv", "select id from passage"),
+                ("reading-he.tsv", "select id from reading"),
                 ("sentences-he.tsv", "select id from sentence"),
             ]:
                 with self.subTest(filename=filename):
@@ -68,13 +71,13 @@ class HebrewContentTest(unittest.TestCase):
                     self.assertTrue(translations)
                     keys = {str(row[0]) for row in db.execute(query)}
                     self.assertLessEqual(translations.keys(), keys)
-                    if filename.startswith("units-") or filename == "glossary-he.tsv":
+                    if filename != "sentences-he.tsv":
                         self.assertEqual(translations.keys(), keys)
                     if filename == "sentences-he.tsv":
-                        stage_one = {str(row[0]) for row in db.execute(
-                            "select sentence.id from sentence join unit on sentence.unit = unit.n where stage = 1"
+                        translated_units = {str(row[0]) for row in db.execute(
+                            "select sentence.id from sentence join unit on sentence.unit = unit.n where unit.id <= '3.08'"
                         )}
-                        self.assertLessEqual(stage_one, translations.keys())
+                        self.assertLessEqual(translated_units, translations.keys())
                     for value in translations.values():
                         variants = value.split("|")
                         self.assertEqual(len(set(variants)), len(variants))
@@ -114,3 +117,28 @@ class HebrewContentTest(unittest.TestCase):
                 self.assertRegex(label, HEBREW)
             else:
                 self.assertEqual(label, "")
+
+    def test_reading_questions_and_choice_keys_match_the_course(self):
+        questions = json.loads(
+            (ASSETS / "questions-he.json").read_text(encoding="utf8"),
+            object_pairs_hook=unique_object,
+        )
+        with closing(sqlite3.connect(ASSETS / "content.db")) as db:
+            expected = {
+                (passage, prompt): set(json.loads(options))
+                for passage, prompt, options in db.execute("select passage, text, options from question")
+            }
+        actual = {
+            (passage, prompt): row
+            for passage, entries in questions.items()
+            for prompt, row in entries.items()
+        }
+        self.assertEqual(actual.keys(), expected.keys())
+        for key, row in actual.items():
+            self.assertEqual(row["options"].keys(), expected[key])
+            self.assertEqual(len(set(row["options"].values())), len(expected[key]))
+            self.assertRegex(row["prompt"], HEBREW)
+            self.assertRegex(row["explanation"], HEBREW)
+            for original, translated in row["options"].items():
+                if translated != original:
+                    self.assertRegex(translated, HEBREW)

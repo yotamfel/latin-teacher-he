@@ -10,6 +10,10 @@ class HebrewContent(
     private val unitTitles: Map<String, String> = emptyMap(),
     private val explanations: Map<String, String> = emptyMap(),
     private val unitSummaries: Map<String, String> = emptyMap(),
+    private val reading: Map<String, String> = emptyMap(),
+    private val passageTitles: Map<String, String> = emptyMap(),
+    private val passageIntroductions: Map<String, String> = emptyMap(),
+    private val questions: Map<String, Map<String, HebrewQuestion>> = emptyMap(),
 ) {
     fun card(unit: String, title: String): String? = cards[unit]?.get(title)
 
@@ -20,6 +24,14 @@ class HebrewContent(
     fun unitTitle(id: String): String? = unitTitles[id]
 
     fun unitSummary(id: String): String? = unitSummaries[id]
+
+    fun readingTranslation(id: Int): String? = reading[id.toString()]
+
+    fun passageTitle(id: String): String? = passageTitles[id]
+
+    fun passageIntro(id: String): String? = passageIntroductions[id]
+
+    fun question(passage: String, englishQuestion: String): HebrewQuestion? = questions[passage]?.get(englishQuestion)
 
     fun explanationLabel(key: String): String? = explanations[key]?.substringBefore('|')?.takeIf { it.isNotBlank() }
 
@@ -41,6 +53,10 @@ class HebrewContent(
                 unitTitles = readTsv(assets, "units-he.tsv"),
                 explanations = readTsv(assets, "explain-he.tsv"),
                 unitSummaries = readTsv(assets, "units-summary-he.tsv"),
+                reading = readTsv(assets, "reading-he.tsv"),
+                passageTitles = readTsv(assets, "passages-he.tsv"),
+                passageIntroductions = readTsv(assets, "passage-intros-he.tsv"),
+                questions = readQuestions(assets),
             )
         }
 
@@ -50,5 +66,20 @@ class HebrewContent(
                     line.substringBefore('\t') to line.substringAfter('\t', "")
                 }
             }
+
+        private fun readQuestions(assets: AssetManager): Map<String, Map<String, HebrewQuestion>> =
+            assets.open("questions-he.json").bufferedReader().use { reader ->
+                (Json.parse(reader.readText()) as Map<*, *>).entries.associate { (passage, entries) ->
+                    passage as String to (entries as Map<*, *>).entries.associate { (question, fields) ->
+                        val row = fields as Map<*, *>
+                        val options = (row["options"] as Map<*, *>).entries.associate { (source, text) ->
+                            source as String to text as String
+                        }
+                        question as String to HebrewQuestion(row["prompt"] as String, options, row["explanation"] as String)
+                    }
+                }
+            }
     }
 }
+
+data class HebrewQuestion(val prompt: String, val options: Map<String, String>, val explanation: String)

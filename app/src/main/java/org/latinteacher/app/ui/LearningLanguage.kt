@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import org.latinteacher.app.R
@@ -62,10 +63,12 @@ internal fun StudyText(
     modifier: Modifier = Modifier,
     style: TextStyle = LocalTextStyle.current,
     color: Color = Color.Unspecified,
+    englishMarkup: Boolean = false,
 ) {
     val mode = LocalLearningLanguage.current
     if (mode != LearningLanguage.HEBREW || hebrew == null) {
-        Text(english, modifier = modifier, style = style, color = color)
+        Text(if (englishMarkup) markup(english) else AnnotatedString(english),
+            modifier = modifier, style = style, color = color)
     }
     if (mode != LearningLanguage.ENGLISH && hebrew != null) {
         HebrewText(hebrew, if (mode == LearningLanguage.HEBREW) modifier else Modifier, style, color)
@@ -127,7 +130,7 @@ internal fun tableLabel(english: String): String =
     learningText(english, tableLabels[english]?.let { stringResource(it) })
 
 @Composable
-private fun learningText(english: String, hebrew: String?): String {
+internal fun learningText(english: String, hebrew: String?): String {
     if (hebrew == null) return english
     return when (LocalLearningLanguage.current) {
         LearningLanguage.ENGLISH -> english

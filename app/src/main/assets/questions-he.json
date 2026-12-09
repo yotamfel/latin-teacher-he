@@ -1,0 +1,1524 @@
+{
+  "caesar-bg-1-1": {
+    "Into how many parts is Gaul divided?": {
+      "prompt": "לכמה חלקים מחולקת גאליה?",
+      "options": {
+        "Three": "שלושה",
+        "Two": "שניים",
+        "Four": "ארבעה"
+      },
+      "explanation": "*divisa in partes tres*: מחולקת לשלושה חלקים."
+    },
+    "What do the Romans call the people who call themselves Celts?": {
+      "prompt": "כיצד מכנים הרומים את מי שמכנים את עצמם קלטים?",
+      "options": {
+        "Gauls": "גאלים",
+        "Belgae": "בלגים",
+        "Aquitani": "אקוויטנים"
+      },
+      "explanation": "*qui ipsorum lingua Celtae, nostra Galli appellantur*: בלשונם קוראים להם קלטים ובלשוננו גאלים."
+    },
+    "Which river separates the Gauls from the Aquitani?": {
+      "prompt": "איזה נהר מפריד בין הגאלים לאקוויטנים?",
+      "options": {
+        "The Garonne": "הגארון",
+        "The Seine": "הסן",
+        "The Rhine": "הריין"
+      },
+      "explanation": "*Gallos ab Aquitanis Garumna flumen ... dividit*. המארן והסן, *Matrona et Sequana*, מפרידים בינם לבין הבלגים."
+    },
+    "Why, according to Caesar, are the Belgae the bravest?": {
+      "prompt": "מדוע הבלגים הם האמיצים ביותר לפי קיסר?",
+      "options": {
+        "They are far from the Province, traders seldom reach them, and they are always at war with the Germans": "הם רחוקים מהפרובינקיה, סוחרים מגיעים אליהם לעיתים רחוקות והם נלחמים בגרמאנים בלי הפסקה",
+        "They are the largest people of Gaul and have the most soldiers": "הם העם הגדול בגאליה ויש להם הכי הרבה חיילים",
+        "They learned to fight from the Romans of the Province": "הם למדו להילחם מהרומים בפרובינקיה"
+      },
+      "explanation": "אחרי *propterea quod*, ״מפני ש־״, קיסר מונה שלוש סיבות: המרחק מן הפרובינקיה, המפגש הנדיר עם סוחרים והקרבה לגרמאנים."
+    },
+    "How do the Helvetii come to surpass the other Gauls in courage?": {
+      "prompt": "איך ההלווטים עולים באומץ על שאר הגאלים?",
+      "options": {
+        "They fight the Germans almost every day": "הם נלחמים בגרמאנים כמעט מדי יום",
+        "They live furthest from the Germans": "הם רחוקים מכולם מהגרמאנים",
+        "They trade with the Romans": "הם סוחרים עם הרומים"
+      },
+      "explanation": "*fere cotidianis proeliis cum Germanis contendunt*: הם נלחמים בגרמאנים בקרבות כמעט יומיומיים."
+    }
+  },
+  "catullus-5": {
+    "What value should they set on the talk of the old men?": {
+      "prompt": "מה שווי דבריהם של הזקנים בעיני המשורר?",
+      "options": {
+        "One as: next to nothing": "אס אחד, כמעט כלום",
+        "A thousand kisses": "אלף נשיקות",
+        "More than their own lives": "יותר מחייהם"
+      },
+      "explanation": "*unius aestimemus assis*: נעריך בשווי אס אחד. האס היה מטבע נחושת קטן."
+    },
+    "What can suns do that we cannot?": {
+      "prompt": "מה יכולות השמשות לעשות, ואנחנו לא?",
+      "options": {
+        "Set and come back again": "לשקוע ואז לשוב",
+        "Shine without end": "להאיר בלי סוף",
+        "Sleep through the night": "לישון כל הלילה"
+      },
+      "explanation": "*soles occidere et redire possunt*: שמשות יכולות לשקוע ולשוב. לנו נותר אחרי שקיעת האור *nox perpetua*, לילה שאינו נגמר."
+    },
+    "How many kisses does he ask for first?": {
+      "prompt": "כמה נשיקות הוא מבקש תחילה?",
+      "options": {
+        "A thousand": "אלף",
+        "A hundred": "מאה",
+        "Many thousands": "אלפים רבים"
+      },
+      "explanation": "*da mi basia mille, deinde centum*: תני לי אלף נשיקות, ואחר כך מאה."
+    },
+    "Why will they muddle up the count?": {
+      "prompt": "למה הם יבלבלו את החשבון?",
+      "options": {
+        "So that no ill-wisher can know the number and envy them": "כדי שאיש צר עין לא ידע את המספר ויקנא בהם",
+        "So that Lesbia will give still more": "כדי שלסביה תיתן עוד יותר נשיקות",
+        "Because the old men are counting": "כי הזקנים סופרים"
+      },
+      "explanation": "*ne quis malus invidere possit*: כדי ששום אדם רע לא יוכל להטיל בהם עין רעה בידיעה כמה נשיקות היו."
+    }
+  },
+  "catullus-85": {
+    "What two things does the poet do at once?": {
+      "prompt": "אילו שני דברים המשורר עושה בו־זמנית?",
+      "options": {
+        "He hates and he loves": "שונא ואוהב",
+        "He asks and he answers": "שואל ועונה",
+        "He knows and he feels": "יודע ומרגיש"
+      },
+      "explanation": "*Odi et amo*: אני שונא ואוהב."
+    },
+    "What does he expect to be asked?": {
+      "prompt": "מה הוא מצפה שישאלו אותו?",
+      "options": {
+        "Why he does this": "למה הוא עושה זאת",
+        "Whom he loves": "את מי הוא אוהב",
+        "When it began": "מתי זה התחיל"
+      },
+      "explanation": "*quare id faciam fortasse requiris*: ‏*quare* פירושו ״למה״, ו־*requiris* פירושו ״אתה שואל״."
+    },
+    "What is his answer?": {
+      "prompt": "מה תשובתו לשאלה?",
+      "options": {
+        "He does not know, but he feels it happening": "איננו יודע, אבל הוא מרגיש שזה קורה",
+        "He knows, but he will not say": "הוא יודע אך מסרב לומר",
+        "He feels nothing any longer": "הוא כבר אינו מרגיש דבר"
+      },
+      "explanation": "*nescio, sed fieri sentio*: אינני יודע, אבל אני מרגיש שזה קורה. *excrucior* מוסיף ״אני מתייסר״."
+    }
+  },
+  "john-1": {
+    "Where was the Word in the beginning?": {
+      "prompt": "איפה היה הדָּבָר בראשית?",
+      "options": {
+        "With God": "עם האלוהים",
+        "In the darkness": "בחושך",
+        "Among men": "בקרב בני האדם"
+      },
+      "explanation": "*apud Deum*: ‏*apud* משמשת עם אקוזטיב ומשמעותה ״אצל״ או ״בנוכחות״."
+    },
+    "What was made without him?": {
+      "prompt": "מה נעשה בלעדיו?",
+      "options": {
+        "Nothing": "שום דבר",
+        "All things": "כל הדברים",
+        "The light": "האור"
+      },
+      "explanation": "*sine ipso factum est nihil*: בלעדיו לא נעשה דבר. הכול נעשה *per ipsum*, דרכו."
+    },
+    "What was the life?": {
+      "prompt": "מה היו החיים?",
+      "options": {
+        "The light of men": "אור בני האדם",
+        "The darkness": "החושך",
+        "The beginning": "הראשית"
+      },
+      "explanation": "*vita erat lux hominum*: החיים היו אורם של בני האדם. *hominum* הוא גניטיב רבים."
+    },
+    "What did the darkness fail to do?": {
+      "prompt": "מה החושך לא הצליח לעשות?",
+      "options": {
+        "Take hold of the light": "לתפוס את האור",
+        "Shine in the light": "להאיר באור",
+        "Make the light": "ליצור את האור"
+      },
+      "explanation": "*tenebrae eam non comprehenderunt*: ‏*eam* מתייחס אל *lucem*, האור, ו־*comprehendo* פירושו ״לאחוז״ או ״לתפוס״."
+    }
+  },
+  "pliny-1-11": {
+    "What is Pliny's complaint?": {
+      "prompt": "על מה פליניוס מתלונן?",
+      "options": {
+        "His friend sends him no letters": "חברו אינו שולח לו מכתבים",
+        "His friend's letters are too long": "המכתבים של חברו ארוכים מדי",
+        "His friend has not come to see him": "חברו לא בא לבקר אותו"
+      },
+      "explanation": "*nullas epistulas mittis*: אינך שולח שום מכתבים."
+    },
+    "What excuse does the friend give?": {
+      "prompt": "איזה תירוץ נותן החבר?",
+      "options": {
+        "He has nothing to write about": "אין לו על מה לכתוב",
+        "He has no time to write": "אין לו זמן לכתוב",
+        "He is not well": "הוא אינו מרגיש טוב"
+      },
+      "explanation": "*Nihil est quod scribam*: אין לי מה לכתוב. *inquis*, ״אתה אומר״, מייחס את הדברים לחבר."
+    },
+    "What should the friend write, if he has nothing else?": {
+      "prompt": "מה עליו לכתוב אם אין לו דבר אחר?",
+      "options": {
+        "That he has nothing to write, or only the old opening of a letter": "שאין לו מה לכתוב, או רק את פתיחת המכתב המקובלת פעם",
+        "A long account of all that he is doing": "תיאור ארוך של כל מעשיו",
+        "Nothing at all until he has news": "שום דבר עד שיהיו לו חדשות"
+      },
+      "explanation": "*hoc ipsum scribe, nihil esse quod scribas*: כתוב בדיוק את זה, שאין לך מה לכתוב. *vel solum illud*: או רק את הנוסח שהיה נהוג לפתוח בו מכתבים."
+    },
+    "Why does Pliny want to hear from him?": {
+      "prompt": "למה פליניוס מעוניין לשמוע ממנו?",
+      "options": {
+        "Not knowing how his friend is makes him very anxious": "הוא דואג מאוד כשאינו יודע מה שלום חברו",
+        "He needs his friend's advice": "הוא זקוק לעצת חברו",
+        "He wants to joke with him": "הוא רוצה להתלוצץ עם חברו"
+      },
+      "explanation": "*sine sollicitudine summa nescire non possum*: כשאינני יודע, אני דואג מאוד. הוא אומר *serio peto*, ״אני מבקש ברצינות״."
+    }
+  },
+  "luke-7-44": {
+    "What did the woman wash Jesus' feet with?": {
+      "prompt": "במה רחצה האישה את רגלי ישו?",
+      "options": {
+        "Her tears": "בדמעותיה",
+        "Water from the house": "במים מן הבית",
+        "Oil": "בשמן"
+      },
+      "explanation": "*lacrimis rigavit pedes meos*: היא רחצה את רגליי בדמעות."
+    },
+    "Which three things had Simon not done for his guest?": {
+      "prompt": "אילו שלושה דברים לא עשה שמעון למען אורחו?",
+      "options": {
+        "Given water for his feet, given a kiss, anointed his head with oil": "נתן מים לרחיצת רגליו, נשק לו ומשח את ראשו בשמן",
+        "Given food, given wine, given a place at table": "נתן אוכל, נתן יין והציע מקום לשבת",
+        "Greeted him, washed his hands, thanked him": "בירך אותו, רחץ את ידיו והודה לו"
+      },
+      "explanation": "שלוש השלילות הן *aquam ... non dedisti*, *osculum mihi non dedisti*, *oleo caput meum non unxisti*."
+    },
+    "Who is the subject of *dedisti* and *unxisti*?": {
+      "prompt": "מי הנושא של *dedisti* ושל *unxisti*?",
+      "options": {
+        "\"You\": Simon": "״אתה״, שמעון",
+        "\"I\": Jesus": "״אני״, ישו",
+        "\"She\": the woman": "״היא״, האישה"
+      },
+      "explanation": "סיומת הפרפקט *-isti* מציינת גוף שני יחיד. הפעלים של האישה מסתיימים ב־*-it*: *rigavit, tersit, unxit*."
+    },
+    "Which two words set the woman against Simon each time?": {
+      "prompt": "אילו שתי מילים מציבות בכל פעם את האישה מול שמעון?",
+      "options": {
+        "*haec autem*, \"but she\"": "*haec autem*, ״ואילו היא״",
+        "*non dedisti*, \"you did not give\"": "*non dedisti*, ״לא נתת״",
+        "*pedes meos*, \"my feet\"": "*pedes meos*, ״רגליי״"
+      },
+      "explanation": "שלוש פעמים באה אחרי התיאור של שמעון פסוקית הפותחת ב־*haec autem*."
+    },
+    "What did the woman dry his feet with?": {
+      "prompt": "במה ניגבה האישה את רגליו?",
+      "options": {
+        "Her hair": "בשערה",
+        "A cloth": "במטלית",
+        "Her hands": "בידיה"
+      },
+      "explanation": "*capillis suis tersit*: היא ניגבה אותן בשערה."
+    }
+  },
+  "seneca-ep-66-32": {
+    "What, according to Seneca, is the one thing that does not change?": {
+      "prompt": "מהו הדבר היחיד שאינו משתנה, לפי סנקה?",
+      "options": {
+        "Reason": "התבונה",
+        "The senses": "החושים",
+        "Joy": "השמחה"
+      },
+      "explanation": "*Sola ratio inmutabilis ... est*: התבונה לבדה אינה משתנה."
+    },
+    "How does reason stand to the senses?": {
+      "prompt": "מה יחסה של התבונה לחושים?",
+      "options": {
+        "It gives them orders": "היא מושלת בהם",
+        "It obeys them": "היא מצייתת להם",
+        "It has nothing to do with them": "אין ביניהם קשר"
+      },
+      "explanation": "*Non enim servit, sed imperat sensibus*: היא אינה משרתת את החושים אלא מושלת בהם."
+    },
+    "What is virtue, in Seneca's definition?": {
+      "prompt": "מהי מידה טובה לפי סנקה?",
+      "options": {
+        "Right reason": "תבונה ישרה",
+        "Fear of what is bad": "פחד מפני הרע",
+        "Joy in what is praised": "שמחה במה שזוכה לשבח"
+      },
+      "explanation": "*Virtus non aliud quam recta ratio est*: מידה טובה אינה אלא תבונה ישרה."
+    },
+    "In *Ratio rationi par est*, what case is *rationi*, and why?": {
+      "prompt": "מה היחסה של *rationi* ב־*Ratio rationi par est*, ולמה?",
+      "options": {
+        "Dative, because *par* means \"equal to\"": "דטיב, מפני ש־*par* מציין ״שווה ל־״",
+        "Genitive, because it means \"of reason\"": "גניטיב, מפני שפירושו ״של התבונה״",
+        "Nominative, because it is the subject": "נומינטיב, מפני שזה הנושא"
+      },
+      "explanation": "*ratio* היא נומינטיב ו־*rationis* גניטיב. *rationi* היא דטיב, היחסה הנדרשת עם *par*."
+    },
+    "What does Seneca conclude about the virtues?": {
+      "prompt": "מה מסיק סנקה לגבי המידות הטובות?",
+      "options": {
+        "They are all forms of reason, and so all equal": "כולן צורות של תבונה ולכן כולן שוות",
+        "Some are greater than others": "חלקן גדולות מאחרות",
+        "They are different from reason": "הן שונות מן התבונה"
+      },
+      "explanation": "*Omnes virtutes rationes sunt ... Si rectae sunt, et pares sunt*: כולן ביטויים של התבונה, וכשהן נכונות הן גם שוות."
+    }
+  },
+  "fasti-1-197": {
+    "What does Janus say about wealth?": {
+      "prompt": "מה אומר יאנוס על עושר?",
+      "options": {
+        "It counts for more now than it did in early Rome": "הוא חשוב יותר היום מאשר בימי רומא הקדומה",
+        "It counted for more in early Rome than it does now": "הוא היה חשוב יותר ברומא הקדומה מאשר היום",
+        "It has never mattered to the Romans": "מעולם לא הייתה לו חשיבות לרומים"
+      },
+      "explanation": "*pluris opes nunc sunt, quam prisci temporis annis*: עושר שווה יותר עתה מאשר בימי קדם."
+    },
+    "What was Jupiter's thunderbolt made of in those days?": {
+      "prompt": "ממה היה עשוי הברק של יופיטר בימים ההם?",
+      "options": {
+        "Clay": "מחרס",
+        "Gold": "מזהב",
+        "Iron": "מברזל"
+      },
+      "explanation": "*fictile fulmen*: ‏*fictilis* פירושו ״עשוי חרס״."
+    },
+    "Who looked after the senator's sheep?": {
+      "prompt": "מי טיפל בכבשיו של הסנאטור?",
+      "options": {
+        "The senator himself": "הסנאטור עצמו",
+        "His slaves": "עבדיו",
+        "A hired shepherd": "רועה שכיר"
+      },
+      "explanation": "*pascebatque suas ipse senator oves*: הסנאטור רעה את צאנו בעצמו."
+    },
+    "*stabat, erat, ornabant, pascebat*: which tense are these, and why does Ovid use it?": {
+      "prompt": "מה זמנם של *stabat, erat, ornabant, pascebat*, ולמה אובידיוס בוחר בו?",
+      "options": {
+        "The imperfect: this is how things used to be": "עבר לא־מושלם, כי כך נהגו הדברים בעבר",
+        "The perfect: each happened once and was over": "פרפקט, כי כל דבר קרה פעם אחת והסתיים",
+        "The future: this is how things will be": "עתיד, כי כך יהיו הדברים"
+      },
+      "explanation": "הסימן של הלא־מושלם הוא *-ba-*. ל־*sum* יש *erat*. כאן הזמן מתאר מצב מתמשך בעבר."
+    },
+    "What was the Capitol decked with in early Rome?": {
+      "prompt": "במה עיטרו את הקפיטול בימי רומא הקדומה?",
+      "options": {
+        "Leaves": "בענפי עלים",
+        "Jewels": "באבני חן",
+        "Gold": "בזהב"
+      },
+      "explanation": "*frondibus ornabant ... Capitolia*: עיטרו את הקפיטול בענפים. אבני החן, *gemmis*, שייכות להווה, *nunc*."
+    }
+  },
+  "matthew-10-39": {
+    "What will happen to the person who loses his life *propter me*?": {
+      "prompt": "מה יקרה למי שיאבד את נפשו *propter me*?",
+      "options": {
+        "He will find it": "ימצא אותה",
+        "He will lose his reward": "יאבד את שכרו",
+        "He will receive a prophet": "יקבל נביא"
+      },
+      "explanation": "*qui perdiderit animam suam propter me, inveniet eam*: מי שיאבד את נפשו למעני ימצא אותה."
+    },
+    "Whom does a person receive who receives the disciples?": {
+      "prompt": "את מי מקבל מי שמקבל את התלמידים?",
+      "options": {
+        "Jesus, and the one who sent Jesus": "את ישו ואת מי ששלח את ישו",
+        "Only the disciples": "רק את התלמידים",
+        "A prophet": "נביא"
+      },
+      "explanation": "*Qui recipit vos, me recipit*: מי שמקבל אתכם מקבל אותי. מי שמקבל אותי מקבל גם את מי ששלח אותי."
+    },
+    "In *recipit eum qui me misit*, which word does *qui* refer back to?": {
+      "prompt": "לאיזו מילה מתייחס *qui* בצירוף *recipit eum qui me misit*?",
+      "options": {
+        "*eum*": "*eum*",
+        "*me*": "*me*",
+        "*recipit*": "*recipit*"
+      },
+      "explanation": "*eum qui me misit*: את מי ששלח אותי. *qui* בזכר יחיד כמו *eum*, ובנומינטיב כנושא של *misit*."
+    },
+    "What tense is *accipiet*?": {
+      "prompt": "מה הזמן של *accipiet*?",
+      "options": {
+        "Future: \"will receive\"": "עתיד, ״יקבל״",
+        "Present: \"receives\"": "הווה, ״מקבל״",
+        "Perfect: \"received\"": "פרפקט, ״קיבל״"
+      },
+      "explanation": "*accipio* פועל מהקבוצה השלישית מסוג *-io*. ההווה *accipit*, הפרפקט *accepit* והעתיד *accipiet*."
+    },
+    "Which small act, according to the last sentence, will not go unrewarded?": {
+      "prompt": "על איזה מעשה קטן מובטח שכר במשפט האחרון?",
+      "options": {
+        "Giving one of the least a cup of cold water": "לתת כוס מים קרים לאחד הקטנים",
+        "Building a house for a prophet": "לבנות בית לנביא",
+        "Losing a cup of water": "לאבד כוס מים"
+      },
+      "explanation": "*quicumque potum dederit uni ex minimis istis calicem aquae frigidae ... non perdet mercedem suam*: הנותן כוס מים קרים לא יאבד את שכרו."
+    }
+  },
+  "cicero-arch-22": {
+    "Why was a statue of Ennius thought to stand in the tomb of the Scipios?": {
+      "prompt": "למה סברו שפסלו של אניוס ניצב בקבר משפחת סקיפיו?",
+      "options": {
+        "Because he was dear to the elder Africanus": "כי היה יקר לאפריקנוס הזקן",
+        "Because he was a Scipio himself": "כי השתייך בעצמו למשפחת סקיפיו",
+        "Because he had paid for the tomb": "כי שילם בעד הקבר"
+      },
+      "explanation": "*carus fuit Africano superiori noster Ennius, itaque ...*: אניוס שלנו היה יקר לאפריקנוס הזקן, ולכן…"
+    },
+    "When a great man is praised in a poem, who is honoured?": {
+      "prompt": "מי זוכה לכבוד כשמשורר משבח אדם גדול?",
+      "options": {
+        "The man, and the name of the Roman people too": "האיש עצמו וגם שמו של העם הרומי",
+        "Only the man who is praised": "רק האיש שהשבח מופנה אליו",
+        "Only the poet": "רק המשורר"
+      },
+      "explanation": "*non solum ipse qui laudatur sed etiam populi Romani nomen ornatur*: גם המשובח וגם שם העם הרומי מתכבדים."
+    },
+    "What form are *laudatur*, *ornatur* and *tollitur*?": {
+      "prompt": "מה צורתם של *laudatur*, *ornatur* ו־*tollitur*?",
+      "options": {
+        "Present passive, third person singular": "הווה סביל בגוף שלישי יחיד",
+        "Present active, third person singular": "הווה פעיל בגוף שלישי יחיד",
+        "Future passive, third person singular": "עתיד סביל בגוף שלישי יחיד"
+      },
+      "explanation": "*‑tur* מציינת גוף שלישי יחיד בסביל. צורות העתיד היו *laudabitur*, *ornabitur*, *tolletur*."
+    },
+    "What does *in caelum tollitur* say about Cato?": {
+      "prompt": "מה פירוש *in caelum tollitur* על קאטו?",
+      "options": {
+        "That the poet praises him very highly": "המשורר משבח אותו עד השמיים",
+        "That he climbs a high mountain": "הוא עולה על הר גבוה",
+        "That he is carried off by his enemies": "אויביו נושאים אותו משם"
+      },
+      "explanation": "מילולית ״מרימים אותו אל השמיים״. הכוונה שאניוס משבח אותו מאוד."
+    },
+    "What is the subject of *decorantur*?": {
+      "prompt": "מה הנושא של *decorantur*?",
+      "options": {
+        "*omnes illi*, with the three family names": "*omnes illi* ושלושת שמות המשפחה",
+        "*laude*": "*laude*",
+        "*nostrum*": "*nostrum*"
+      },
+      "explanation": "*decorantur* הוא סביל ברבים: כל האנשים הללו מתכבדים. *laude* באבלטיב אחרי *sine*, ו־*nostrum* בגניטיב."
+    }
+  },
+  "caesar-bc-3-88": {
+    "Who held the centre of Pompey's line?": {
+      "prompt": "מי החזיק במרכז מערך פומפיוס?",
+      "options": {
+        "Scipio, with the legions from Syria": "סקיפיו והלגיונות מסוריה",
+        "Pompey himself": "פומפיוס עצמו",
+        "Afranius, with the Spanish cohorts": "אפראניוס והקוהורטות מספרד"
+      },
+      "explanation": "*mediam aciem Scipio cum legionibus Syriacis tenebat*: סקיפיו החזיק במרכז."
+    },
+    "How many cohorts did Pompey have in the line?": {
+      "prompt": "כמה קוהורטות היו לפומפיוס במערך?",
+      "options": {
+        "110": "מאה ועשר",
+        "45": "ארבעים וחמש",
+        "7": "שבע"
+      },
+      "explanation": "*numeroque cohortes cx expleverat*: הסימן *cx* הוא 110. עוד שבע שמרו על המחנה, ו־45,000 הוא מניין האנשים."
+    },
+    "What case is *exercituum*, and of which declension?": {
+      "prompt": "מה היחסה וקבוצת הנטייה של *exercituum*?",
+      "options": {
+        "Genitive plural, fourth declension": "גניטיב רבים, קבוצה רביעית",
+        "Accusative singular, second declension": "אקוזטיב יחיד, קבוצה שנייה",
+        "Genitive plural, third declension": "גניטיב רבים, קבוצה שלישית"
+      },
+      "explanation": "*exercitus, exercitus* הוא שם זכר בקבוצה הרביעית. גניטיב הרבים ב־*-uum*: ״של הצבאות״."
+    },
+    "What were the last seven cohorts doing?": {
+      "prompt": "מה עשו שבע הקוהורטות הנותרות?",
+      "options": {
+        "Guarding the camp and the forts near it": "שמרו על המחנה והמצודות הסמוכות",
+        "Standing on the right wing": "עמדו באגף ימין",
+        "Crossing the stream": "חצו את הפלג"
+      },
+      "explanation": "*castris propinquisque castellis praesidio disposuerat*: הוצבו להגן על המחנה ועל המצודות הסמוכות."
+    },
+    "Why did Pompey put all his cavalry on the left wing?": {
+      "prompt": "למה פומפיוס הציב את כל הפרשים באגף השמאלי?",
+      "options": {
+        "Because a stream protected his right wing": "פלג הגן על האגף הימני",
+        "Because the left wing was on a hill": "האגף השמאלי היה על גבעה",
+        "Because Scipio commanded the left wing": "סקיפיו פיקד על האגף השמאלי"
+      },
+      "explanation": "*dextrum cornu eius rivus quidam impeditis ripis muniebat*: פלג שגדותיו קשות למעבר הגן על ימין, ולכן לא נזקקו לפרשים שם."
+    }
+  },
+  "caesar-bc-1-12": {
+    "What had Caesar been told about the people of Iguvium?": {
+      "prompt": "מה נודע לקיסר על אנשי איגוביום?",
+      "options": {
+        "That they were very well disposed towards him": "הם נטו מאוד לטובתו",
+        "That they had fortified the town against him": "הם ביצרו את העיר נגדו",
+        "That they had fled with Thermus": "הם נמלטו עם תרמוס"
+      },
+      "explanation": "*omniumque esse Iguinorum optimam erga se voluntatem*: נטיית ליבם של כל אנשי איגוביום כלפיו הייתה טובה מאוד."
+    },
+    "Why are *tenere*, *munire* and *esse* infinitives?": {
+      "prompt": "למה *tenere*, *munire* ו־*esse* באים בצורת המקור?",
+      "options": {
+        "They are the verbs of an indirect statement after *certior factus*": "אלה פעלים במבע עקיף אחרי *certior factus*",
+        "They express Caesar's purpose in sending Curio": "הם מביעים את מטרת שליחת קוריו בידי קיסר",
+        "They are orders given to Thermus": "אלה פקודות שניתנו לתרמוס"
+      },
+      "explanation": "במבע עקיף אחרי אמירה, שמיעה או ידיעה בא הנושא באקוזטיב והפועל בצורת המקור. *Thermum ... tenere*: שתרמוס מחזיק."
+    },
+    "What kind of phrase is *cuius adventu cognito*?": {
+      "prompt": "איזה צירוף הוא *cuius adventu cognito*?",
+      "options": {
+        "An ablative absolute": "אבלטיב מוחלט",
+        "An indirect statement": "מבע עקיף",
+        "A relative clause with its own finite verb": "פסוקית זיקה עם פועל נטוי משלה"
+      },
+      "explanation": "*adventu* ו־*cognito* הם שם ובינוני באבלטיב, בצירוף נפרד תחבירית: ״משנודע שהוא מתקרב״."
+    },
+    "What did Thermus's soldiers do?": {
+      "prompt": "מה עשו חיילי תרמוס?",
+      "options": {
+        "They left him on the march and went home": "עזבו אותו בצעדה וחזרו הביתה",
+        "They fortified the town": "ביצרו את העיר",
+        "They fought Curio's cohorts": "נלחמו בקוהורטות של קוריו"
+      },
+      "explanation": "*milites in itinere ab eo discedunt ac domum revertuntur*: עזבו אותו בדרך וחזרו הביתה."
+    },
+    "*revertuntur* has a passive ending. How is it translated, and why?": {
+      "prompt": "איך מתרגמים *revertuntur* ולמה, למרות הסיומת הסבילה?",
+      "options": {
+        "\"They return\": it is a deponent verb": "״הם חוזרים״, כי זה פועל דפוננטי",
+        "\"They are returned\": it is a passive": "״מחזירים אותם״, כי זה פועל סביל",
+        "\"They will return\": it is a future": "״הם יחזרו״, כי זה עתיד"
+      },
+      "explanation": "*revertor* סביל בצורתו ופעיל במשמעותו. כך גם *proficiscitur*, ״הוא יוצא״."
+    },
+    "How was Attius raising troops in Picenum?": {
+      "prompt": "כיצד אטיוס גייס חיילים בפיקנום?",
+      "options": {
+        "By sending senators round the region": "שלח סנאטורים לכל האזור",
+        "By bringing in the thirteenth legion": "הביא את הלגיון השלושה־עשר",
+        "By withdrawing the garrisons": "הוציא את חילות המצב"
+      },
+      "explanation": "*dilectumque toto Piceno circummissis senatoribus habebat*: הוא גייס חיילים בכל פיקנום לאחר ששלח סנאטורים ברחבי האזור."
+    }
+  },
+  "sallust-cat-8": {
+    "According to Sallust, what decides whether deeds become famous?": {
+      "prompt": "מה קובע אם מעשים יתפרסמו, לפי סלוסטיוס?",
+      "options": {
+        "Fortune, by her whim": "המזל, לפי גחמתו",
+        "The truth": "האמת",
+        "The size of the deeds": "גודלם של המעשים"
+      },
+      "explanation": "*ea res cunctas ex lubidine magis quam ex vero celebrat obscuratque*: המזל מפרסם או מחשיך את הדברים לפי גחמתו יותר מאשר לפי האמת."
+    },
+    "What kind of verb is *dominatur*?": {
+      "prompt": "מה סוג הפועל *dominatur*?",
+      "options": {
+        "Deponent: passive in form, active in meaning": "דפוננטי, סביל בצורה ופעיל במשמעות",
+        "Passive: \"is ruled\"": "סביל, ״נשלט״",
+        "Future: \"will rule\"": "עתיד, ״ימשול״"
+      },
+      "explanation": "*dominor, dominari* הוא דפוננטי: *fortuna dominatur*, המזל מושל."
+    },
+    "What form is *fuere*?": {
+      "prompt": "מה צורת *fuere*?",
+      "options": {
+        "Perfect, third person plural: the same as *fuerunt*": "פרפקט, גוף שלישי רבים, כמו *fuerunt*",
+        "Present infinitive": "צורת מקור בהווה",
+        "Imperfect, third person singular": "עבר לא־מושלם, גוף שלישי יחיד"
+      },
+      "explanation": "בפרפקט גוף שלישי רבים קיימת הסיומת *-ere* לצד *-erunt*. סלוסטיוס מרבה להשתמש בה."
+    },
+    "Why are the deeds of the Athenians celebrated as the greatest?": {
+      "prompt": "למה מהללים את מעשי האתונאים כגדולים מכולם?",
+      "options": {
+        "Because Athens produced writers of great talent": "כי אתונה הצמיחה סופרים מחוננים",
+        "Because they really were the greatest": "כי באמת היו הגדולים מכולם",
+        "Because the Romans admired Athens": "כי הרומים העריצו את אתונה"
+      },
+      "explanation": "*quia provenere ibi scriptorum magna ingenia*: כי צמחו שם סופרים בעלי כישרון רב."
+    },
+    "What does *optumus quisque* mean?": {
+      "prompt": "מה פירוש *optumus quisque*?",
+      "options": {
+        "All the best men": "כל הטובים ביותר",
+        "Someone very good": "מישהו טוב מאוד",
+        "Nobody good": "איש טוב אינו"
+      },
+      "explanation": "*quisque* עם דרגת הפלגה מציין כל אחד מאלה שבדרגה זו, כאן ״כל הטובים ביותר״."
+    },
+    "What did the best Romans prefer?": {
+      "prompt": "מה העדיפו הרומים הטובים ביותר?",
+      "options": {
+        "To act rather than speak, and to be praised by others rather than write about others": "לפעול ולזכות בשבח מאחרים",
+        "To write history rather than make it": "לכתוב היסטוריה במקום לעשותה",
+        "To train the mind and leave the body idle": "לאמן את הראש ולהשאיר את הגוף בטל"
+      },
+      "explanation": "*facere quam dicere*: לעשות יותר מאשר לדבר. עדיף גם שאחרים ישבחו את מעשיהם משיספרו הם על מעשי אחרים."
+    }
+  },
+  "phaedrus-1-prologus": {
+    "What has Phaedrus done with Aesop's material?": {
+      "prompt": "מה עשה פיידרוס בחומר של איזופוס?",
+      "options": {
+        "He has put it into polished verse": "עיבד אותו לשירה מלוטשת",
+        "He has translated it into Greek": "תרגם אותו ליוונית",
+        "He has added stories of his own about trees": "הוסיף משלים משלו על עצים"
+      },
+      "explanation": "*hanc ego polivi versibus senariis*: ליטשתי את החומר בטורים בני שש רגליים."
+    },
+    "What is the \"double gift\" of the little book?": {
+      "prompt": "מהן שתי מעלות הספרון?",
+      "options": {
+        "It makes people laugh and it gives wise advice": "הוא מצחיק ומציע עצה נבונה",
+        "It is short and it is cheap": "הוא קצר וזול",
+        "It pleases children and old men": "הוא משמח ילדים וזקנים"
+      },
+      "explanation": "*quod risum movet et quod prudenti vitam consilio monet*: הוא מעורר צחוק ומדריך בחיים בעצה נבונה."
+    },
+    "What might a critic find fault with?": {
+      "prompt": "על מה מבקר עלול להתלונן?",
+      "options": {
+        "That in the fables even trees speak": "שאף עצים מדברים במשלים",
+        "That the verses are too long": "שהטורים ארוכים מדי",
+        "That Aesop was a slave": "שאיזופוס היה עבד"
+      },
+      "explanation": "*quod arbores loquantur, non tantum ferae*: משום שהעצים מדברים, לצד חיות הבר."
+    },
+    "What does *meminerit* tell the critic?": {
+      "prompt": "מה דורשת *meminerit* מן המבקר?",
+      "options": {
+        "To remember that the stories are invented and told in jest": "לזכור שהמשלים בדויים ונאמרים בצחוק",
+        "To remember who Aesop was": "לזכור מי היה איזופוס",
+        "To write better fables himself": "לכתוב בעצמו משלים טובים יותר"
+      },
+      "explanation": "*fictis iocari nos meminerit fabulis*: עליו לזכור שאנחנו מתלוצצים בסיפורים בדויים."
+    }
+  },
+  "phaedrus-1-1": {
+    "Where do the two animals stand?": {
+      "prompt": "איפה עומדות שתי החיות?",
+      "options": {
+        "The wolf upstream, the lamb far below him": "הזאב במעלה הזרם והטלה הרחק למטה",
+        "The lamb upstream, the wolf below": "הטלה במעלה הזרם והזאב במורד",
+        "Side by side on the bank": "זו לצד זו על הגדה"
+      },
+      "explanation": "*superior stabat lupus longeque inferior agnus*: הזאב עמד למעלה והטלה הרחק למטה."
+    },
+    "What is the wolf's first charge, and why can it not be true?": {
+      "prompt": "במה הזאב מאשים תחילה את הטלה, ולמה הטענה אינה אפשרית?",
+      "options": {
+        "That the lamb has muddied his water; but the water runs from the wolf down to the lamb": "הטלה העכיר את המים, אבל הזרם יורד מן הזאב אל הטלה",
+        "That the lamb has drunk all the water; but the stream is full": "הטלה שתה את כל המים, אבל הפלג מלא",
+        "That the lamb has come too near; but the lamb stood there first": "הטלה התקרב מדי, אבל הוא עמד שם ראשון"
+      },
+      "explanation": "הזאב אומר *turbulentam fecisti mihi aquam bibenti*. הטלה משיב *a te decurrit ad meos haustus liquor*: המים יורדים ממך אל מקום שתייתי."
+    },
+    "What form is *quereris*?": {
+      "prompt": "מהי צורת *quereris*?",
+      "options": {
+        "Present of a deponent verb, second person singular: \"you complain\"": "הווה של פועל דפוננטי, גוף שני יחיד, ״אתה מתלונן״",
+        "Future passive: \"you will be asked\"": "עתיד סביל, ״ישאלו אותך״",
+        "Present subjunctive active: \"you may ask\"": "סובייקטיב פעיל בהווה, ״שתשאל״"
+      },
+      "explanation": "*queror, queri, questus sum* (להתלונן) דפוננטי. בכתיב בלי סימוני אורך גם לעתיד יש אותו כתיב, אך ההקשר מראה שהזמן הווה."
+    },
+    "How does the lamb answer the second charge?": {
+      "prompt": "מה משיב הטלה להאשמה השנייה?",
+      "options": {
+        "Six months ago he had not been born": "לפני חצי שנה עוד לא נולד",
+        "He was in another field six months ago": "לפני חצי שנה היה בשדה אחר",
+        "It was his brother who spoke": "אחיו הוא שדיבר"
+      },
+      "explanation": "*equidem natus non eram*: עוד לא נולדתי."
+    },
+    "What does the wolf do when he has no charge left?": {
+      "prompt": "מה הזאב עושה כשנגמרות לו ההאשמות?",
+      "options": {
+        "He blames the lamb's father and kills the lamb all the same": "מאשים את אבי הטלה והורג את הטלה בכל זאת",
+        "He lets the lamb go": "מניח לטלה ללכת",
+        "He asks the lamb's pardon": "מבקש סליחה מן הטלה"
+      },
+      "explanation": "*pater hercle tuus male dixit mihi*: אביך דיבר עליי רעות. מיד אחר כך הוא תופס את הטלה ומשסע אותו."
+    },
+    "For whom was the fable written?": {
+      "prompt": "על מי נכתב המשל?",
+      "options": {
+        "Men who crush the innocent on invented grounds": "אנשים שרומסים חפים מפשע בתואנות בדויות",
+        "Men who trust their enemies": "אנשים שבוטחים באויביהם",
+        "Men who drink from another's stream": "אנשים ששותים מן הפלג של הזולת"
+      },
+      "explanation": "*propter illos homines qui fictis causis innocentes opprimunt*: בגלל האנשים המדכאים חפים מפשע באמתלות בדויות."
+    }
+  },
+  "john-12-46": {
+    "For what purpose, in the first sentence, has the speaker come into the world?": {
+      "prompt": "לשם מה הדובר בא לעולם, לפי המשפט הראשון?",
+      "options": {
+        "So that whoever believes in him may not remain in darkness": "כדי שכל המאמין בו לא יישאר בחושך",
+        "So that the world may be judged": "כדי שהעולם יישפט",
+        "So that he may hear the words of the Father": "כדי שישמע את דברי האב"
+      },
+      "explanation": "*ut omnis qui credit in me, in tenebris non maneat*: ‏*ut* ו־*maneat* בסובייקטיב מציינים את התכלית."
+    },
+    "What kind of clause is *ut judicem mundum*?": {
+      "prompt": "איזו פסוקית היא *ut judicem mundum*?",
+      "options": {
+        "A purpose clause": "פסוקית תכלית",
+        "A result clause": "פסוקית תוצאה",
+        "An indirect question": "שאלה עקיפה"
+      },
+      "explanation": "*non veni ut judicem mundum*: לא באתי כדי לשפוט את העולם. *judicem* הוא סובייקטיב בהווה, גוף ראשון יחיד."
+    },
+    "What will judge the person who rejects him?": {
+      "prompt": "מה ישפוט את מי שדוחה אותו?",
+      "options": {
+        "The word that he has spoken": "הדבר שאמר",
+        "The world": "העולם",
+        "The darkness": "החושך"
+      },
+      "explanation": "*Sermo quem locutus sum, ille judicabit eum in novissimo die*: הדבר שאמרתי הוא שישפוט אותו ביום האחרון."
+    },
+    "How is *locutus sum* translated, and why?": {
+      "prompt": "איך מתרגמים *locutus sum*, ולמה?",
+      "options": {
+        "\"I have spoken\": it is the perfect of a deponent verb": "״דיברתי״, כי זה פרפקט של פועל דפוננטי",
+        "\"I have been spoken\": it is a perfect passive": "״דוברתי״, כי זה פרפקט סביל",
+        "\"I shall speak\": it is a future": "״אדבר״, כי זה עתיד"
+      },
+      "explanation": "*loquor, loqui, locutus sum* סביל בצורה ופעיל במשמעות."
+    },
+    "In *mandatum dedit quid dicam*, why is *dicam* subjunctive?": {
+      "prompt": "למה *dicam* בסובייקטיב בצירוף *mandatum dedit quid dicam*?",
+      "options": {
+        "It is the verb of an indirect question": "זהו הפועל של שאלה עקיפה",
+        "It is the verb of a result clause": "זהו פועל של פסוקית תוצאה",
+        "It expresses a wish": "הוא מביע משאלה"
+      },
+      "explanation": "״מה עליי לומר?״ באה כשאלה עקיפה אחרי *mandatum dedit*, ולכן הפועל בסובייקטיב."
+    }
+  },
+  "phaedrus-1-4": {
+    "What is the moral of the fable?": {
+      "prompt": "מה מוסר ההשכל של המשל?",
+      "options": {
+        "Whoever reaches for what is another's loses what is his own": "מי שחומד את רכוש הזולת מאבד את שלו",
+        "Whoever swims with meat in his mouth will drown": "מי ששוחה עם בשר בפיו יטבע",
+        "Whoever shares his food gains a friend": "מי שחולק את מזונו רוכש ידיד"
+      },
+      "explanation": "*amittit merito proprium qui alienum adpetit*: מי שחומד את של האחר מאבד בצדק את שלו."
+    },
+    "What does the dog see in the water?": {
+      "prompt": "מה הכלב רואה במים?",
+      "options": {
+        "His own reflection, which he takes for another dog with another piece of meat": "את בבואתו, שנדמית לו ככלב אחר עם חתיכת בשר",
+        "A fish, which he tries to catch": "דג שהוא מנסה לתפוס",
+        "His master, who calls him back": "את בעליו שקורא לו חזרה"
+      },
+      "explanation": "*lympharum in speculo vidit simulacrum suum*: הוא ראה את בבואתו במים וחשב שהטרף האחר נישא בפיו של כלב אחר."
+    },
+    "What does *cum ... ferret* mean here?": {
+      "prompt": "מה משמעות *cum ... ferret* כאן?",
+      "options": {
+        "\"While he was carrying\"": "״בעודו נושא״",
+        "\"Although he will carry\"": "״אף על פי שהוא יישא״",
+        "\"With the meat he carried\"": "״עם הבשר שנשא״"
+      },
+      "explanation": "*cum* עם סובייקטיב לא־מושלם מתארת נסיבות של אירוע, כאן ״כשהוא נשא״ או ״בעודו נושא״."
+    },
+    "What construction is *aliam praedam ab altero ferri*?": {
+      "prompt": "מהו המבנה *aliam praedam ab altero ferri*?",
+      "options": {
+        "An accusative and infinitive after *putans*": "אקוזטיב וצורת מקור אחרי *putans*",
+        "An ablative absolute": "אבלטיב מוחלט",
+        "A purpose clause": "פסוקית תכלית"
+      },
+      "explanation": "אחרי *putans* בא תוכן המחשבה, ״שכלב אחר נושא טרף נוסף״. *ferri* היא צורת המקור הסבילה של *fero*."
+    },
+    "How does it end?": {
+      "prompt": "איך הסיפור נגמר?",
+      "options": {
+        "He drops the meat he had and does not get the other": "הוא מפיל את הבשר שלו ואינו משיג את השני",
+        "He gets both pieces of meat": "הוא משיג את שתי חתיכות הבשר",
+        "The other dog takes his meat": "הכלב האחר לוקח את הבשר שלו"
+      },
+      "explanation": "הוא שחרר את המזון שהחזיק בפיו (*dimisit cibum*), ואפילו לא הצליח להגיע למזון שרדף אחריו."
+    }
+  },
+  "caesar-bc-2-43": {
+    "What does Marcius Rufus urge his men to do?": {
+      "prompt": "מה מארקיוס רופוס מבקש מאנשיו?",
+      "options": {
+        "Not to lose heart": "שלא יאבדו אומץ",
+        "To sail for Sicily at once": "שיפליגו מיד לסיציליה",
+        "To attack Juba's forces": "שיתקפו את כוחות יובה"
+      },
+      "explanation": "*cohortatur suos, ne animo deficiant*: הוא מעודד את אנשיו שלא יאבדו את רוחם."
+    },
+    "Why is *deficiant* subjunctive?": {
+      "prompt": "למה *deficiant* בסובייקטיב?",
+      "options": {
+        "It is the verb of an indirect command after *cohortatur*": "הוא פועל של הוראה עקיפה אחרי *cohortatur*",
+        "It is the verb of a result clause after *tantus*": "הוא פועל של תוצאה אחרי *tantus*",
+        "It is the verb of an indirect question": "הוא פועל של שאלה עקיפה"
+      },
+      "explanation": "אחרי עידוד, בקשה או הוראה, תוכן הדברים בא ב־*ut* או *ne* עם סובייקטיב."
+    },
+    "What do the soldiers beg for?": {
+      "prompt": "מה החיילים מבקשים בתחנונים?",
+      "options": {
+        "To be taken back to Sicily by ship": "להחזיר אותם לסיציליה באוניות",
+        "To be led against the enemy": "להוביל אותם נגד האויב",
+        "To be allowed to fortify the camp": "להרשות להם לבצר את המחנה"
+      },
+      "explanation": "*orant atque obsecrant, ut in Siciliam navibus reportentur*: מבקשים ומתחננים להילקח באוניות חזרה לסיציליה."
+    },
+    "What kind of clause is *ut alii adesse copias Iubae dicerent*?": {
+      "prompt": "איזו פסוקית היא *ut alii adesse copias Iubae dicerent*?",
+      "options": {
+        "A result clause after *tantus*": "פסוקית תוצאה אחרי *tantus*",
+        "A purpose clause": "פסוקית תכלית",
+        "An indirect command": "הוראה עקיפה"
+      },
+      "explanation": "*tantus fuit omnium terror, ut ...*: האימה הייתה כה גדולה עד ש־. המילה *tantus* מקדימה את התוצאה."
+    },
+    "Which of the things the frightened soldiers reported had really happened?": {
+      "prompt": "מה באמת קרה מכל מה שטענו החיילים המפוחדים?",
+      "options": {
+        "None of them": "שום דבר מזה",
+        "Juba's forces had arrived": "כוחות יובה הגיעו",
+        "The enemy fleet had been sighted": "צי האויב נראה"
+      },
+      "explanation": "*quarum rerum nihil omnino acciderat*: דבר מכל אלה לא אירע."
+    },
+    "Why were some of the small boats sunk?": {
+      "prompt": "למה כמה מן הסירות הקטנות טבעו?",
+      "options": {
+        "Too many men crowded into them": "יותר מדי אנשים נדחסו אליהן",
+        "The enemy fleet attacked them": "צי האויב תקף אותן",
+        "A storm drove them on to the shore": "סערה השליכה אותן לחוף"
+      },
+      "explanation": "*ut multitudine atque onere nonnulli deprimerentur*: חלקן שקעו בגלל ההמון והמשקל."
+    }
+  },
+  "phaedrus-1-24": {
+    "What makes the frog puff herself up?": {
+      "prompt": "מה גורם לצפרדע להתנפח?",
+      "options": {
+        "Envy of the size of the ox": "קנאה בגודלו של השור",
+        "Fear of the ox": "פחד מהשור",
+        "A wish to frighten her children": "רצון להפחיד את ילדיה"
+      },
+      "explanation": "*tacta invidia tantae magnitudinis*: מקנאה בגודלו הרב."
+    },
+    "Why is *esset* subjunctive in *an bove esset latior*?": {
+      "prompt": "למה *esset* בסובייקטיב ב־*an bove esset latior*?",
+      "options": {
+        "It is the verb of an indirect question": "הוא פועל של שאלה עקיפה",
+        "It is the verb of a purpose clause": "הוא פועל של תכלית",
+        "It is the verb of a condition contrary to fact": "הוא פועל בתנאי המנוגד למציאות"
+      },
+      "explanation": "*interrogavit an ... esset latior*: היא שאלה אם היא רחבה יותר. פועל בשאלה עקיפה בא בסובייקטיב."
+    },
+    "In what case is *bove*, and why?": {
+      "prompt": "באיזו יחסה *bove* ולמה?",
+      "options": {
+        "Ablative of comparison: \"than the ox\"": "אבלטיב של השוואה, ״מן השור״",
+        "Dative: \"for the ox\"": "דטיב, ״למען השור״",
+        "Ablative of means: \"by the ox\"": "אבלטיב של אמצעי, ״בעזרת השור״"
+      },
+      "explanation": "אחרי *latior* בדרגת ההשוואה, *bove* באבלטיב בלי *quam*: רחבה מן השור."
+    },
+    "What do her children answer the second time?": {
+      "prompt": "מה הילדים משיבים בפעם השנייה?",
+      "options": {
+        "That the ox is the bigger": "שהשור גדול יותר",
+        "That she is the bigger": "שהיא גדולה יותר",
+        "That they are the same size": "שהם באותו גודל"
+      },
+      "explanation": "*illi dixerunt bovem*: הם אמרו ״השור״. *maiorem esse* מובן מן ההקשר."
+    },
+    "What kind of phrase is *rupto corpore*?": {
+      "prompt": "איזה צירוף הוא *rupto corpore*?",
+      "options": {
+        "An ablative absolute: \"her body having burst\"": "אבלטיב מוחלט, ״משהתפקע גופה״",
+        "An ablative of comparison": "אבלטיב של השוואה",
+        "A dative of the person affected": "דטיב של האדם המושפע"
+      },
+      "explanation": "שם עצם ובינוני באבלטיב יוצרים צירוף תחבירי נפרד, ״היא נפלה וגופה התפקע״."
+    },
+    "Who is the fable about, according to its first line?": {
+      "prompt": "על מי המשל לפי שורת הפתיחה?",
+      "options": {
+        "The weak man who tries to copy the powerful": "החלש שמנסה לחקות את החזק",
+        "The rich man who despises the poor": "העשיר שבז לעני",
+        "The mother who spoils her children": "האם שמפנקת את ילדיה"
+      },
+      "explanation": "*inops, potentem dum vult imitari, perit*: החלש מביא על עצמו כליה בניסיון לחקות את החזק."
+    }
+  },
+  "cicero-rosc-83": {
+    "What leads Cicero to this part of his speech?": {
+      "prompt": "מה מביא את קיקרו לחלק הזה בנאומו?",
+      "options": {
+        "Duty, not desire": "החובה, ולא הרצון",
+        "The wish to make his name": "הרצון לעשות לעצמו שם",
+        "A request from Erucius": "בקשת ארוקיוס"
+      },
+      "explanation": "*quo me non cupiditas ducit sed fides*: למקום שאליו מובילה אותי החובה, בלי שאחפוץ בכך."
+    },
+    "What kind of condition is *si mihi liberet accusare, accusarem alios*?": {
+      "prompt": "איזה תנאי הוא *si mihi liberet accusare, accusarem alios*?",
+      "options": {
+        "Present, contrary to fact: \"if I liked (but I do not), I would\"": "תנאי מנוגד למציאות בהווה: אילו חפצתי, הייתי מאשים",
+        "Future: \"if I like, I shall\"": "תנאי בעתיד: אם ארצה, אאשים",
+        "Past, contrary to fact: \"if I had liked, I would have\"": "תנאי שלא התקיים בעבר: אילו רציתי אז, הייתי מאשים אז"
+      },
+      "explanation": "גם *liberet* וגם *accusarem* בסובייקטיב לא־מושלם. התנאי אינו מתקיים בהווה."
+    },
+    "Which man does Cicero think the most distinguished?": {
+      "prompt": "מי בעיני קיקרו האדם המכובד ביותר?",
+      "options": {
+        "The one who has risen by his own merit": "מי שהתקדם בזכות מעלותיו שלו",
+        "The one who has won the most cases": "מי שניצח בהכי הרבה משפטים",
+        "The one who has ruined a rival": "מי שהביא חורבן ליריבו"
+      },
+      "explanation": "*qui sua virtute in altiorem locum pervenit*: מי שהגיע לעמדה רמה יותר בזכות מעלתו שלו."
+    },
+    "What does *desinamus* mean, and what form is it?": {
+      "prompt": "מה פירוש *desinamus*, ומהי הצורה?",
+      "options": {
+        "\"Let us stop\": present subjunctive": "״הבה נחדל״, סובייקטיב בהווה",
+        "\"We stop\": present indicative": "״אנו חדלים״, חיווי בהווה",
+        "\"We shall stop\": future indicative": "״אנחנו נחדל״, חיווי בעתיד"
+      },
+      "explanation": "*desino* שייך לקבוצה השלישית, ובה הסובייקטיב בהווה ב־*-a-*. בחיווי בהווה *desinimus*, ובעתיד *desinemus*."
+    },
+    "Why is *coarguatur* subjunctive?": {
+      "prompt": "למה *coarguatur* בסובייקטיב?",
+      "options": {
+        "It is the verb of an indirect question after *intelleges*": "זה פועל בשאלה עקיפה אחרי *intelleges*",
+        "It is the verb of a result clause": "זה פועל של תוצאה",
+        "It is the verb of a condition contrary to fact": "זה פועל של תנאי מנוגד למציאות"
+      },
+      "explanation": "*intelleges ... quam multis suspicionibus coarguatur*: תבין בכמה סימני חשד היא מוכחת. זו שאלה עקיפה."
+    },
+    "What will show that Cicero accuses unwillingly?": {
+      "prompt": "מה יראה שקיקרו מאשים בעל כורחו?",
+      "options": {
+        "He will go no further than his client's safety and his duty require": "הוא יתמיד בכך רק ככל שדורשות חובתו והגנת מרשו",
+        "He will name none of the guilty men": "הוא לא ינקוב בשמו של שום אשם",
+        "He will ask the court to forgive Erucius": "הוא יבקש מבית הדין לסלוח לארוקיוס"
+      },
+      "explanation": "*quod non persequar longius quam salus huius et mea fides postulabit*: לא אמשיך מעבר למה ששלומו של זה וחובתי ידרשו."
+    }
+  },
+  "phaedrus-1-13": {
+    "What is the crow about to do when the fox sees him?": {
+      "prompt": "מה העורב עומד לעשות כשהשועל רואה אותו?",
+      "options": {
+        "Eat a cheese that he has snatched from a window": "לאכול גבינה שחטף מן החלון",
+        "Sing to the other birds": "לשיר לציפורים האחרות",
+        "Fly down to drink": "לעוף למטה לשתות"
+      },
+      "explanation": "*cum de fenestra corvus raptum caseum comesse vellet*: כשהעורב רצה לאכול גבינה שחטף מהחלון."
+    },
+    "What kind of condition is *si vocem haberes, nulla prior ales foret*?": {
+      "prompt": "איזה תנאי הוא *si vocem haberes, nulla prior ales foret*?",
+      "options": {
+        "Present, contrary to fact: \"if you had a voice (but you have not), no bird would rank before you\"": "מנוגד למציאות בהווה: אילו היה לך קול, אף עוף לא היה עולה עליך",
+        "Future: \"if you have a voice, no bird will rank before you\"": "עתידי: אם יהיה לך קול, אף עוף לא יעלה עליך",
+        "Past, contrary to fact: \"if you had had a voice, no bird would have ranked before you\"": "מנוגד למציאות בעבר: אילו היה לך קול אז, שום עוף לא היה עולה עליך אז"
+      },
+      "explanation": "*haberes* ו־*foret* בסובייקטיב לא־מושלם. *foret* מקבילה ל־*esset*. כאן התנאי אינו מתקיים בהווה."
+    },
+    "What does the fox praise, and what does she say is missing?": {
+      "prompt": "מה משבח השועל, ומה לדבריו חסר?",
+      "options": {
+        "She praises his feathers and his looks; only a voice is missing": "את נוצות העורב ואת מראהו, ורק קול חסר",
+        "She praises his voice; only fine feathers are missing": "את קולו, ורק נוצות יפות חסרות",
+        "She praises his cheese; only bread is missing": "את הגבינה שלו, ורק לחם חסר"
+      },
+      "explanation": "השועל משבח את ברק הנוצות ואת יופי הגוף והפנים, ואז אומר *si vocem haberes*, ״אילו היה לך קול״."
+    },
+    "Why does the crow open his mouth?": {
+      "prompt": "למה העורב פותח את פיו?",
+      "options": {
+        "He wants to show his voice": "הוא רוצה להשמיע את קולו",
+        "He wants to thank the fox": "הוא רוצה להודות לשועל",
+        "He wants to bite the fox": "הוא רוצה לנשוך את השועל"
+      },
+      "explanation": "*dum vult vocem ostendere, emisit ore caseum*: כשניסה להשמיע את קולו, הפיל את הגבינה מפיו."
+    },
+    "What is the moral?": {
+      "prompt": "מה מוסר ההשכל?",
+      "options": {
+        "Whoever enjoys sly praise generally pays for it": "מי שנהנה מחנופה ערמומית משלם עליה בדרך כלל",
+        "Whoever steals will be robbed in his turn": "מי שגונב ייגנב בתורו",
+        "Whoever sits too high will fall": "מי שיושב גבוה מדי ייפול"
+      },
+      "explanation": "*qui se laudari gaudet verbis subdolis, fere dat poenas turpi paenitentia*: הנהנה משבח ערמומי משלם בדרך כלל בחרטה מבישה."
+    }
+  },
+  "seneca-ira-2-24": {
+    "What, according to Seneca, does a great deal of harm?": {
+      "prompt": "מה גורם נזק רב, לפי סנקה?",
+      "options": {
+        "Readiness to believe": "נטייה להאמין בקלות",
+        "Readiness to forgive": "נטייה לסלוח",
+        "Too much plain speaking": "יותר מדי גילוי לב"
+      },
+      "explanation": "*Plurimum mali credulitas facit*: פתיּות גורמת רעה רבה."
+    },
+    "How is *ne audiendum quidem est* translated?": {
+      "prompt": "מה התרגום של *ne audiendum quidem est*?",
+      "options": {
+        "\"One should not even listen\"": "אפילו להקשיב לא צריך",
+        "\"It is not even heard\"": "זה אפילו לא נשמע",
+        "\"He will not even listen\"": "הוא אפילו לא יקשיב"
+      },
+      "explanation": "גרונדיב עם *est* מבטא צורך או חובה. במין הסתמי, בלי נושא, זהו שימוש סתמי: אין אף להקשיב."
+    },
+    "What form is *Tollenda*, and what does it say about suspicion?": {
+      "prompt": "מה צורת *Tollenda* ומה היא קובעת על החשד?",
+      "options": {
+        "A gerundive: suspicion must be removed": "גרונדיב: יש לסלק את החשד",
+        "A perfect participle: suspicion has been removed": "בינוני פרפקט: החשד כבר סולק",
+        "A gerund: the removing of suspicion": "גרונד: סילוק החשד"
+      },
+      "explanation": "*Tollenda (est) suspicio*: הגרונדיב מתאים ל־*suspicio* ומביע צורך."
+    },
+    "In the complaints Seneca imagines, what is the complaint about dinner?": {
+      "prompt": "איזו תלונה על הסעודה מדמיין סנקה?",
+      "options": {
+        "The speaker was not invited": "הדובר לא הוזמן",
+        "The speaker was given a poor seat": "ניתן לדובר מקום ישיבה גרוע",
+        "The host arrived late": "המארח איחר"
+      },
+      "explanation": "*ille ad cenam non vocavit*: ההוא לא הזמין אותי לסעודה."
+    },
+    "What, in the end, should we believe?": {
+      "prompt": "למה עלינו להאמין בסופו של דבר?",
+      "options": {
+        "Only what we see plainly for ourselves": "רק למה שאנו רואים בבירור בעצמנו",
+        "Whatever our friends report": "לכל מה שחברינו מספרים",
+        "Nothing at all": "לשום דבר"
+      },
+      "explanation": "*Nihil nisi quod in oculos incurret manifestumque erit credamus*: נאמין רק למה שנגלה בבירור לעינינו."
+    },
+    "What form is *credendi*?": {
+      "prompt": "מהי צורת *credendi*?",
+      "options": {
+        "A gerund in the genitive: \"of believing\"": "גרונד בגניטיב, ״של האמונה״",
+        "A gerundive agreeing with *consuetudinem*": "גרונדיב בהתאמה ל־*consuetudinem*",
+        "A present infinitive": "צורת מקור בהווה"
+      },
+      "explanation": "סיומת הגניטיב של הגרונד היא *-ndi*. הוא משלים את *consuetudinem*, ״ההרגל להאמין״, כאן בשלילה."
+    }
+  },
+  "cato-agr-50": {
+    "When are the meadows to be manured?": {
+      "prompt": "מתי יש לזבל את האחו?",
+      "options": {
+        "At the beginning of spring, at the dark of the moon": "בראשית האביב, בחשכת הירח",
+        "After the hay has been cut": "אחרי שקצרו את החציר",
+        "At the full moon in summer": "בירח מלא בקיץ"
+      },
+      "explanation": "*Prata primo vere stercerato luna silenti*: זבל את האחו בתחילת האביב, כאשר הירח חשוך."
+    },
+    "What form is *facito*?": {
+      "prompt": "מהי צורת *facito*?",
+      "options": {
+        "Future imperative: \"you shall make\"": "ציווי עתידי, ״עליך לעשות״",
+        "Perfect participle: \"having been made\"": "בינוני פרפקט, ״לאחר שנעשה״",
+        "Dative of a noun": "צורת דטיב של שם"
+      },
+      "explanation": "הציווי העתידי מוסיף *-to* לגזע ההווה. צורה זו מתאימה להוראות ולחוקים התקפים גם להבא."
+    },
+    "What tense is *deputaveris*, and why does Cato use it?": {
+      "prompt": "מהו הזמן של *deputaveris*, ולמה קאטו משתמש בו?",
+      "options": {
+        "Future perfect: the pruning must be finished before the pile is made": "עתיד מושלם, כי הגיזום חייב להסתיים לפני ערימת העצים",
+        "Perfect subjunctive: it is a wish": "סובייקטיב בפרפקט, כי מדובר במשאלה",
+        "Present: the two actions happen together": "הווה, כי הפעולות בו־זמניות"
+      },
+      "explanation": "*Ubi vineam deputaveris ... facito*: אחרי שתסיים לגזום את הכרם, עשה. הזמן מסמן מה קודם למה."
+    },
+    "Why are the fig trees in the vineyard to be trimmed high?": {
+      "prompt": "למה יש לגזום גבוה את עצי התאנה בכרם?",
+      "options": {
+        "So that the vine does not climb them": "כדי שהגפן לא תטפס עליהם",
+        "So that they bear more figs": "כדי שיתנו יותר פרי",
+        "So that the wood can be burnt": "כדי שיהיה אפשר לשרוף את העץ"
+      },
+      "explanation": "*ne eas vitis scandat* היא תכלית שלילית: כדי שהגפן לא תטפס עליהן."
+    },
+    "What must happen before the spring ploughing begins?": {
+      "prompt": "מה חייב לקרות לפני תחילת חריש האביב?",
+      "options": {
+        "The sacred feast must be offered and eaten": "יש להקריב ולאכול את סעודת הקורבן",
+        "The west wind must stop blowing": "הרוח המערבית חייבת לחדול מלנשוב",
+        "The vineyard must be dug": "יש לעדור בכרם"
+      },
+      "explanation": "*Ubi daps profanata comestaque erit, verno arare incipito*: לאחר שהוקרבה ונאכלה סעודת הקורבן, התחל בחריש האביב."
+    },
+    "Which ground is to be ploughed first?": {
+      "prompt": "איזו אדמה חורשים תחילה?",
+      "options": {
+        "The driest": "את היבשה ביותר",
+        "The heaviest and wettest": "את הכבדה והרטובה ביותר",
+        "The ground nearest the vineyard": "את הקרובה ביותר לכרם"
+      },
+      "explanation": "*ea loca primum arato, quae siccissima erunt*: חרוש תחילה את המקומות היבשים ביותר, ואת הכבדים והרטובים באחרונה."
+    }
+  },
+  "cicero-cat-1-1": {
+    "What kind of form is *abutere*?": {
+      "prompt": "איזו צורה היא *abutere*?",
+      "options": {
+        "Future, second person singular: \"you will abuse\"": "עתיד בגוף שני יחיד, ״תנצל לרעה״",
+        "Present infinitive: \"to abuse\"": "צורת מקור בהווה, ״לנצל לרעה״",
+        "Imperative: \"abuse!\"": "ציווי, ״נצל לרעה!״"
+      },
+      "explanation": "*abutere* חלופה ל־*abuteris*, העתיד של *abutor*. גם *eludet* ו־*iactabit* בהמשך בעתיד. ציווי יכול להיכתב כך, אבל כאן זו שאלה הפותחת ב־*quo usque*."
+    },
+    "In what case is *patientia nostra*, and why?": {
+      "prompt": "באיזו יחסה *patientia nostra*, ולמה?",
+      "options": {
+        "Ablative, because *abutor* takes the ablative": "אבלטיב, כי *abutor* מצריך אבלטיב",
+        "Nominative, as the subject of *abutere*": "נומינטיב, כנושא של *abutere*",
+        "Vocative, like *Catilina*": "ווקטיב, כמו *Catilina*"
+      },
+      "explanation": "*abutor*, כמו *utor*, מקבל את משלים הפעולה באבלטיב: *abutere patientia nostra*, תנצל לרעה את סבלנותנו."
+    },
+    "Which of these does Cicero NOT name among the things that should have moved Catiline?": {
+      "prompt": "מה קיקרו אינו מונה בין הדברים שהיו אמורים להשפיע על קטילינה?",
+      "options": {
+        "A letter from his friends": "מכתב מחבריו",
+        "The night guard on the Palatine": "משמר הלילה בפלטין",
+        "The faces of the senators": "פני הסנאטורים"
+      },
+      "explanation": "קיקרו מונה את המשמר בפלטין, משמרות העיר, פחד העם, התכנסות הנאמנים, המקום המבוצר ופני הסנאטורים. הוא אינו מזכיר מכתב."
+    },
+    "What does Cicero say of the conspiracy?": {
+      "prompt": "מה אומר קיקרו על הקשר?",
+      "options": {
+        "It is known to all the senators and so is held fast": "הוא ידוע לכל הסנאטורים ולכן כבר הוכשל",
+        "It has already been given up": "הקושרים כבר ויתרו עליו",
+        "It is known only to the consul": "רק הקונסול יודע עליו"
+      },
+      "explanation": "*constrictam iam horum omnium scientia teneri coniurationem tuam*: הקשר שלך כבר כבול מפני שכל אלה יודעים עליו."
+    },
+    "Why are *egeris*, *fueris*, *convocaveris* and *ceperis* subjunctive?": {
+      "prompt": "למה *egeris*, *fueris*, *convocaveris* ו־*ceperis* בסובייקטיב?",
+      "options": {
+        "They are the verbs of indirect questions": "הם פעלים של שאלות עקיפות",
+        "They are orders": "הם פקודות",
+        "They are the verbs of conditions contrary to fact": "הם פעלים בתנאים המנוגדים למציאות"
+      },
+      "explanation": "״מה עשית, איפה היית, את מי כינסת, מה תכננת״ הן שאלות עקיפות אחרי *ignorare*. בהן הפועל בסובייקטיב."
+    }
+  },
+  "cicero-cat-1-2": {
+    "What is Cicero's complaint in the first sentences?": {
+      "prompt": "מה תלונתו של קיקרו במשפטים הראשונים?",
+      "options": {
+        "Everyone knows what Catiline is doing, and he is still alive": "כולם יודעים מה קטילינה עושה, ובכל זאת הוא חי",
+        "The senate does not believe the consul": "הסנאט אינו מאמין לקונסול",
+        "Catiline has fled from Rome": "קטילינה נמלט מרומא"
+      },
+      "explanation": "*senatus haec intellegit, consul videt; hic tamen vivit*: הסנאט מבין, הקונסול רואה, ובכל זאת האיש חי."
+    },
+    "What does Catiline do in the senate, according to Cicero?": {
+      "prompt": "מה קטילינה עושה בסנאט, לדברי קיקרו?",
+      "options": {
+        "He picks out each senator with his eyes for killing": "מסמן בעיניו כל סנאטור למוות",
+        "He speaks against the consul": "נואם נגד הקונסול",
+        "He asks for pardon": "מבקש סליחה"
+      },
+      "explanation": "*notat et designat oculis ad caedem unum quemque nostrum*: הוא מסמן בעיניו כל אחד ואחד מאיתנו לטבח."
+    },
+    "How is *fortes viri* meant?": {
+      "prompt": "איך יש להבין את *fortes viri*?",
+      "options": {
+        "With irony: they do nothing but keep out of his way": "באירוניה: כל מה שהם עושים הוא להתחמק ממנו",
+        "As praise of the senators' courage": "כשבח לאומץ הסנאטורים",
+        "As a name for Catiline's followers": "ככינוי לתומכי קטילינה"
+      },
+      "explanation": "*satis facere rei publicae videmur*: לדעתנו די למדינה בכך שנימנע מטירופו ומנשקו. קיקרו מתאר כך באירוניה את ״האמיצים״."
+    },
+    "What construction follows *oportebat*?": {
+      "prompt": "איזה מבנה בא אחרי *oportebat*?",
+      "options": {
+        "An accusative and infinitive: *te duci*, \"that you be led\"": "אקוזטיב וצורת מקור, *te duci*, ״שיוליכו אותך״",
+        "A dative and a gerundive": "דטיב וגרונדיב",
+        "*ut* with the subjunctive": "*ut* וסובייקטיב"
+      },
+      "explanation": "*ad mortem te duci oportebat*: היה צריך להוליך אותך למוות. *oportet* סתמי, והמעשה הדרוש מופיע באקוזטיב ובצורת מקור."
+    },
+    "What does *iam diu machinaris* mean?": {
+      "prompt": "מה פירוש *iam diu machinaris*?",
+      "options": {
+        "\"You have long been contriving\"": "״אתה זומם זה זמן רב״",
+        "\"You will soon contrive\"": "״עוד מעט תזמום״",
+        "\"You once contrived\"": "״זממת פעם״"
+      },
+      "explanation": "עם *iam diu* או *iam pridem*, ההווה מציין פעולה שהחלה בעבר ועוד נמשכת."
+    }
+  },
+  "cicero-cat-1-5": {
+    "Where is the commander of the enemy's camp?": {
+      "prompt": "היכן נמצא מפקד מחנה האויב?",
+      "options": {
+        "Inside the walls of Rome, in the senate itself": "בתוך חומות רומא, בסנאט עצמו",
+        "With his army in Etruria": "עם צבאו באטרוריה",
+        "On the road to Gaul": "בדרך לגאליה"
+      },
+      "explanation": "*imperatorem ducemque hostium intra moenia atque adeo in senatu videtis*: המפקד נמצא בתוך החומות ואף בסנאט."
+    },
+    "What form is *iussero*?": {
+      "prompt": "איזו צורה היא *iussero*?",
+      "options": {
+        "Future perfect: \"(if) I shall have ordered\"": "עתיד מושלם: אם אורה, אחרי שאתן את הפקודה",
+        "Perfect subjunctive: \"(if) I ordered\"": "סובייקטיב בפרפקט: אם הוריתי",
+        "Pluperfect: \"(if) I had ordered\"": "עבר מוקדם: אם כבר הוריתי בעבר"
+      },
+      "explanation": "*si ... iussero, ... erit verendum* תנאי עתידי. מתן הפקודה קודם לתוצאה, ולכן הוא בעתיד מושלם."
+    },
+    "What does *erit verendum mihi* mean?": {
+      "prompt": "מה פירוש *erit verendum mihi*?",
+      "options": {
+        "\"I shall have to fear\"": "״יהיה עליי לחשוש״",
+        "\"I shall be feared\"": "״יחששו ממני״",
+        "\"He will fear me\"": "״הוא יחשוש ממני״"
+      },
+      "explanation": "הגרונדיב עם *sum* מציין חובה. מי שחייב לעשות זאת מופיע בדטיב, כאן *mihi*."
+    },
+    "What does Cicero really expect loyal men to say, if he has Catiline killed?": {
+      "prompt": "מה קיקרו באמת מצפה שהאזרחים הנאמנים יאמרו אם ימיתהו?",
+      "options": {
+        "That it was done too late": "שהדבר נעשה מאוחר מדי",
+        "That it was done too cruelly": "שהדבר נעשה באכזריות יתרה",
+        "That it should not have been done at all": "שלא היה צריך לעשות זאת כלל"
+      },
+      "explanation": "*credo* (״דומני״) נאמר באירוניה. קיקרו מעמיד פני חושש מהאשמה באכזריות, אך יודע ש־*omnes boni* יאמרו *serius factum esse*, ״הדבר נעשה מאוחר מדי״."
+    },
+    "When will Catiline be put to death?": {
+      "prompt": "מתי יומת קטילינה?",
+      "options": {
+        "When no one is left who will not admit that it was just": "כשלא יישאר איש שיסרב להודות שהדבר מוצדק",
+        "When the senate has voted a second time": "כשהסנאט יצביע בשנית",
+        "When Manlius has been defeated": "כשמאנליוס יובס"
+      },
+      "explanation": "*cum iam nemo ... inveniri poterit qui id non iure factum esse fateatur*: כשלא יימצא עוד איש שלא יודה שהדבר נעשה בצדק."
+    },
+    "Why is *fateatur* subjunctive?": {
+      "prompt": "למה *fateatur* בסובייקטיב?",
+      "options": {
+        "It is in a relative clause of result after *tam*": "הוא בפסוקית זיקה של תוצאה אחרי *tam*",
+        "It reports a question": "הוא מוסר שאלה עקיפה",
+        "It gives an order": "הוא מביע פקודה"
+      },
+      "explanation": "*nemo tam improbus ... qui ... fateatur*: איש כה רשע שלא יודה. פסוקית זיקה של תוצאה מקבלת סובייקטיב, בדומה ל־*ut* אחרי *tam*."
+    }
+  },
+  "cicero-cat-1-6": {
+    "How long will Catiline live?": {
+      "prompt": "כל עוד מה יישאר קטילינה בחיים?",
+      "options": {
+        "As long as anyone dares to defend him": "כל עוד יעז מישהו להגן עליו",
+        "Until the end of the year": "עד תום השנה",
+        "Until Manlius reaches Rome": "עד שמאנליוס יגיע לרומא"
+      },
+      "explanation": "*quam diu quisquam erit qui te defendere audeat, vives*: כל עוד יש מי שמעז להגן עליך, תחיה."
+    },
+    "What does *ne commovere te contra rem publicam possis* express?": {
+      "prompt": "מה מביע *ne commovere te contra rem publicam possis*?",
+      "options": {
+        "A purpose: \"so that you cannot stir against the state\"": "תכלית: כדי שלא תוכל לקום נגד המדינה",
+        "A fear: \"that you may stir against the state\"": "חשש: שמא תקום נגד המדינה",
+        "An order: \"do not stir against the state\"": "הוראה: אל תקום נגד המדינה"
+      },
+      "explanation": "מטרת המשמרות המקיפים אותו (*praesidiis obsessus*) היא למנוע ממנו לפעול נגד המדינה. *ne* וסובייקטיב מציינים תכלית שלילית."
+    },
+    "What two things have failed to keep the conspiracy secret?": {
+      "prompt": "אילו שני דברים לא הצליחו להסתיר את הקשר?",
+      "options": {
+        "The darkness of night and the walls of a private house": "אפלת הלילה וקירות הבית הפרטי",
+        "The oaths of the conspirators and the gold of Manlius": "שבועות הקושרים והזהב של מאנליוס",
+        "The gates of the city and the guards": "שערי העיר והמשמרות"
+      },
+      "explanation": "אפלת הלילה לא הסתירה את הכינוסים, וקירות הבית הפרטי לא יכלו לכלוא את קולות הקשר."
+    },
+    "What form is *obliviscere* here?": {
+      "prompt": "מהי צורת *obliviscere* כאן?",
+      "options": {
+        "Imperative of a deponent verb: \"forget!\"": "ציווי של פועל דפוננטי, ״שכח!״",
+        "Present infinitive: \"to forget\"": "צורת מקור בהווה, ״לשכוח״",
+        "Future, second person: \"you will forget\"": "עתיד בגוף שני, ״תשכח״"
+      },
+      "explanation": "היא באה לצד הציוויים *muta* ו־*crede*. הציווי הדפוננטי ביחיד מסתיים ב־*-re*. אותו כתיב יכול לשמש גם לעתיד, אך ההקשר כאן מצביע על ציווי."
+    },
+    "In what case are *caedis* and *incendiorum*, and why?": {
+      "prompt": "באיזו יחסה *caedis* ו־*incendiorum*, ולמה?",
+      "options": {
+        "Genitive, because *obliviscor* takes the genitive": "גניטיב, כי *obliviscor* מקבל גניטיב",
+        "Accusative, as objects": "אקוזטיב, כי הם מושאים ישירים",
+        "Ablative of separation": "אבלטיב של הפרדה"
+      },
+      "explanation": "פעלים של זכירה ושכחה נוטלים לעיתים קרובות גניטיב: *obliviscere caedis atque incendiorum*, שכח מרצח ומהצתות."
+    },
+    "What does *luce clariora* mean?": {
+      "prompt": "מה פירוש *luce clariora*?",
+      "options": {
+        "\"Clearer than daylight\"": "״ברורים מאור היום״",
+        "\"Clear in the daylight\"": "״ברורים באור היום״",
+        "\"Clearer by daylight\"": "״ברורים יותר בזכות אור היום״"
+      },
+      "explanation": "המילה שאחריה משווים יכולה לבוא באבלטיב בלי *quam*: ‏*luce clariora*, ברורים יותר מן האור."
+    }
+  },
+  "cicero-cat-1-10": {
+    "What does Cicero tell Catiline to do?": {
+      "prompt": "מה מורה קיקרו לקטילינה לעשות?",
+      "options": {
+        "To leave the city": "לעזוב את העיר",
+        "To give himself up to the consul": "להסגיר את עצמו לקונסול",
+        "To stay in his house": "להישאר בביתו"
+      },
+      "explanation": "*egredere aliquando ex urbe; patent portae; proficiscere*: צא סוף סוף מן העיר. השערים פתוחים, צא לדרך."
+    },
+    "Which of these is the imperative of a deponent verb?": {
+      "prompt": "איזו מן הצורות היא ציווי של פועל דפוננטי?",
+      "options": {
+        "*proficiscere*": "*proficiscere*",
+        "*perge*": "*perge*",
+        "*purga*": "*purga*"
+      },
+      "explanation": "*proficiscere* (צא לדרך) מן *proficiscor*, וכך גם *egredere* מן *egredior*. שתי האפשרויות האחרות הן ציוויים פעילים רגילים."
+    },
+    "Why is the imperative *educ* and not *educe*?": {
+      "prompt": "למה הציווי *educ* ולא *educe*?",
+      "options": {
+        "*duco* and its compounds drop the *-e*, like *dic*, *fac* and *fer*": "*duco* ונגזרותיו משמיטים *-e*, כמו *dic*, *fac* ו־*fer*",
+        "It is the imperative of a deponent verb": "זה ציווי של פועל דפוננטי",
+        "The *-e* is cut off before *tecum*": "*-e* נשמטת לפני *tecum*"
+      },
+      "explanation": "ארבעת הציוויים הקצרים הם *dic*, *duc*, *fac*, *fer*. ‏*educ* שייך ל־*educo*, הנגזר מ־*duco*."
+    },
+    "Who is to go with Catiline?": {
+      "prompt": "מי אמור לצאת עם קטילינה?",
+      "options": {
+        "All his followers, or at least as many as possible": "כל אנשיו, או לפחות כמה שיותר מהם",
+        "Nobody: he is to go alone": "איש אינו אמור לצאת איתו",
+        "The senators who defended him": "הסנאטורים שהגנו עליו"
+      },
+      "explanation": "*educ tecum etiam omnis tuos, si minus, quam plurimos*: הוצא איתך את כל אנשיך, ואם לא את כולם, רבים ככל האפשר."
+    },
+    "What does *modo inter me atque te murus intersit* mean?": {
+      "prompt": "מה פירוש *modo inter me atque te murus intersit*?",
+      "options": {
+        "\"Provided only that there is a wall between me and you\"": "״ובלבד שתהיה חומה ביני לבינך״",
+        "\"Now there is a wall between me and you\"": "״עכשיו יש חומה ביני לבינך״",
+        "\"So that there may be a wall between me and you\"": "״כדי שתהיה חומה ביני לבינך״"
+      },
+      "explanation": "*modo* עם סובייקטיב מציינת תנאי, ״ובלבד ש־״. זו חומת רומא."
+    },
+    "What tense are *feram*, *patiar* and *sinam*?": {
+      "prompt": "מה הזמן של *feram*, *patiar* ו־*sinam* כאן?",
+      "options": {
+        "Future": "עתיד",
+        "Present subjunctive": "סובייקטיב בהווה",
+        "Present indicative": "חיווי בהווה"
+      },
+      "explanation": "בגוף ראשון יחיד של הקבוצה השלישית צורת העתיד וצורת הסובייקטיב בהווה זהות. כאן ההקשר והשלילה *non* מתאימים לקביעות לעתיד: לא אשא, לא אסבול, לא ארשה."
+    }
+  },
+  "amores-1-1a": {
+    "What was Ovid getting ready to write?": {
+      "prompt": "מה התכונן אובידיוס לכתוב?",
+      "options": {
+        "A poem of war": "שירת מלחמה",
+        "Love poems": "שירת אהבה",
+        "A hymn to the Muses": "המנון למוזות"
+      },
+      "explanation": "*Arma ... violentaque bella parabam edere*: עמדתי לשיר על נשק ומלחמות אכזריות."
+    },
+    "What did Cupid do?": {
+      "prompt": "מה עשה קופידון?",
+      "options": {
+        "He stole one foot from the second line": "גנב רגל אחת מן השורה השנייה",
+        "He broke the poet's lyre": "שבר את הלירה של המשורר",
+        "He tore out the first page": "תלש את הדף הראשון"
+      },
+      "explanation": "*unum surripuisse pedem*: גנב רגל אחת. זו בדיחת אובידיוס על קיצור ההקסמטר לפנטמטר."
+    },
+    "What is Ovid's point about Venus and Minerva, Ceres and Diana?": {
+      "prompt": "מה טוען אובידיוס באמצעות ונוס ומינרווה, קרס ודיאנה?",
+      "options": {
+        "Each god has a province, and should not take another's": "לכל אל תחום משלו ואל לו לפלוש לתחומו של אחר",
+        "The gods are all enemies of poets": "כל האלים אויבי המשוררים",
+        "Venus is stronger than Minerva": "ונוס חזקה ממינרווה"
+      },
+      "explanation": "הוא שואל מה היה קורה אילו ונוס לקחה את נשקה של מינרווה. הדבר מגוחך בעיניו כמו התערבות קופידון בשירה, תחום המוזות."
+    },
+    "Why, by his own account, can he not write love poetry?": {
+      "prompt": "למה, לדבריו, אינו יכול לכתוב שירת אהבה?",
+      "options": {
+        "He has no one to write about": "אין לו על מי לכתוב",
+        "He does not know the metre": "הוא אינו יודע את המשקל",
+        "Phoebus has forbidden it": "פויבוס אסר זאת"
+      },
+      "explanation": "*Nec mihi materia est ... aut puer aut ... puella*: אין לי נושא, לא נער ולא נערה."
+    }
+  },
+  "amores-1-1b": {
+    "How does Cupid answer the complaint?": {
+      "prompt": "איך קופידון משיב לתלונה?",
+      "options": {
+        "He shoots the poet with an arrow": "הוא יורה במשורר חץ",
+        "He gives back the stolen foot": "הוא מחזיר את הרגל שגנב",
+        "He flies away laughing": "הוא עף משם בצחוק"
+      },
+      "explanation": "קופידון בוחר חצים שנועדו לחורבנו של המשורר ומותח את הקשת. חציו היו מדויקים: *certas habuit puer ille sagittas*."
+    },
+    "What has happened to the poet by the next couplet?": {
+      "prompt": "מה קרה למשורר בצמד הבא?",
+      "options": {
+        "He is in love": "הוא מאוהב",
+        "He has given up poetry": "הוא חדל לכתוב שירה",
+        "He has lost his voice": "קולו אבד"
+      },
+      "explanation": "*Uror, et in vacuo pectore regnat Amor*: אני בוער, והאהבה מושלת בלב שהיה ריק. כך מצא המשורר נושא לשירתו."
+    },
+    "What are the \"six\" and the \"five\"?": {
+      "prompt": "מה הם ה״שש״ וה״חמש״?",
+      "options": {
+        "The feet of the hexameter and of the pentameter": "מספר הרגליים בהקסמטר ובפנטמטר",
+        "The books of the poem": "ספרי השיר",
+        "The arrows in the quiver": "מספר החצים באשפה"
+      },
+      "explanation": "*Sex mihi surgat opus numeris, in quinque residat*: יעלה השיר בשש ויירד לחמש, אלה שתי השורות של הצמד האלגי."
+    },
+    "What does he say goodbye to?": {
+      "prompt": "ממה הוא נפרד?",
+      "options": {
+        "Wars, and the metre that goes with them": "מן המלחמות ומן המשקל ההולם אותן",
+        "Love, and its poems": "מן האהבה ומשיריה",
+        "The Muse": "מן המוזה"
+      },
+      "explanation": "*Ferrea cum vestris bella valete modis*: היו שלום, מלחמות הברזל, יחד עם משקליכן."
+    }
+  },
+  "aeneid-1-proem": {
+    "Who is \"the man\" of the first line?": {
+      "prompt": "מיהו ״האיש״ שבשורה הראשונה?",
+      "options": {
+        "A Trojan who came to Italy, driven by fate": "בן טרויה שבא לאיטליה בכוח הגורל",
+        "A Greek who sacked Troy": "יווני שבזז את טרויה",
+        "A Latin king who fought the Trojans": "מלך לטיני שנלחם בטרויאנים"
+      },
+      "explanation": "הוא איניאס. *Troiae qui primus ab oris Italiam, fato profugus, ... venit*: מי שראשון בא מחופי טרויה לאיטליה, גולה מכוח הגורל."
+    },
+    "Why was he tossed about so much on land and sea?": {
+      "prompt": "למה טולטל כל כך ביבשה ובים?",
+      "options": {
+        "Because of Juno's anger": "בגלל כעסה של יונו",
+        "Because he had offended the Muse": "כי העליב את המוזה",
+        "Because he was looking for Troy": "כי חיפש את טרויה"
+      },
+      "explanation": "*saevae memorem Iunonis ob iram*: בשל כעסה המתמשך של יונו הזועמת."
+    },
+    "What was all his suffering for?": {
+      "prompt": "לשם מה סבל כל כך?",
+      "options": {
+        "To found a city and bring his gods to Latium": "כדי לייסד עיר ולהביא את אלוהיו ללאטיום",
+        "To take revenge on the Greeks": "כדי לנקום ביוונים",
+        "To win back Troy": "כדי לכבוש בחזרה את טרויה"
+      },
+      "explanation": "*dum conderet urbem, inferretque deos Latio*: עד שיכול לייסד עיר ולהביא את האלים ללאטיום. אחריה קמו אלבה ורומא."
+    },
+    "What does the poet ask the Muse to tell him?": {
+      "prompt": "מה מבקש המשורר מן המוזה לספר?",
+      "options": {
+        "Why the queen of the gods drove a good man through so much": "למה הובילה מלכת האלים אדם ישר דרך תלאות כה רבות",
+        "How many years the journey took": "כמה שנים נמשך המסע",
+        "Which of the gods helped Aeneas": "מי מן האלים סייע לאיניאס"
+      },
+      "explanation": "*quo numine laeso, quidve dolens ...*: איזה עלבון לרצונה האלוהי או איזה כאב הניע את מלכת האלים."
+    }
+  },
+  "aeneid-1-juno": {
+    "Where does Carthage stand?": {
+      "prompt": "היכן נמצאת קרתגו?",
+      "options": {
+        "Facing Italy and the mouths of the Tiber, a long way off": "ממול לאיטליה ולשפך הטיבר, ממרחק רב",
+        "On the coast of Italy, beside the Tiber": "על חוף איטליה, ליד הטיבר",
+        "On the island of Samos": "באי סאמוס"
+      },
+      "explanation": "*Italiam contra Tiberinaque longe ostia*: מול איטליה ושפך הטיבר הרחוק."
+    },
+    "What does Juno want Carthage to be?": {
+      "prompt": "מה רוצה יונו שקרתגו תהיה?",
+      "options": {
+        "The power that rules the nations": "המעצמה השולטת בעמים",
+        "A city at peace with Troy": "עיר החיה בשלום עם טרויה",
+        "Her only temple": "המקדש היחיד שלה"
+      },
+      "explanation": "*hoc regnum dea gentibus esse ... tenditque fovetque*: האלה שואפת ומקווה שקרתגו תמשול בעמים."
+    },
+    "What had Juno heard?": {
+      "prompt": "מה שמעה יונו?",
+      "options": {
+        "That a people of Trojan blood would one day destroy Carthage": "שעם מדם טרויה עתיד להחריב את קרתגו",
+        "That the Trojans had already reached Italy": "שהטרויאנים כבר הגיעו לאיטליה",
+        "That the Fates were on the side of Carthage": "שאלות הגורל מצדדות בקרתגו"
+      },
+      "explanation": "*Progeniem ... Troiano a sanguine duci audierat, Tyrias olim quae verteret arces*: שמעה ששושלת טרויאנית תמוטט יום אחד את מבצרי הצורים."
+    },
+    "Which old grievance against Troy does she still keep in her heart?": {
+      "prompt": "איזה עלבון ישן מטרויה היא עוד שומרת בליבה?",
+      "options": {
+        "The judgment of Paris, which slighted her beauty": "משפט פאריס, שבז ליופייה",
+        "The death of Achilles": "מות אכילס",
+        "The loss of her chariot": "אובדן מרכבתה"
+      },
+      "explanation": "*manet alta mente repostum iudicium Paridis spretaeque iniuria formae*: עמוק בלבה שמורים משפט פאריס והעלבון ליופייה."
+    },
+    "What did all this mean for the Trojans?": {
+      "prompt": "מה קרה לטרויאנים בעקבות כל זה?",
+      "options": {
+        "They were kept from Latium and wandered the seas for many years": "הורחקו מלאטיום ונדדו בימים במשך שנים",
+        "They were driven back to Troy": "גורשו בחזרה לטרויה",
+        "They settled at Carthage": "התיישבו בקרתגו"
+      },
+      "explanation": "*arcebat longe Latio, multosque per annos errabant ... maria omnia circum*: היא הרחיקה אותם מלאטיום, והם נדדו שנים בכל הימים."
+    }
+  }
+}

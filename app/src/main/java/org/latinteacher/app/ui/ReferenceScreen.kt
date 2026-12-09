@@ -203,6 +203,7 @@ private fun Dictionary(vm: AppViewModel, content: Content, q: String) {
 
 @Composable
 private fun WordDetail(vm: AppViewModel, content: Content, word: Word) {
+    val hebrew = LocalHebrewContent.current
     Column(
         Modifier
             .padding(top = 8.dp)
@@ -223,13 +224,15 @@ private fun WordDetail(vm: AppViewModel, content: Content, word: Word) {
             Text(stringResource(R.string.word_next_review, date), style = MaterialTheme.typography.labelMedium, color = ink)
         }
         // the examples: real sentences of the course with this word, then the passages
-        val lessons = remember(word.lemma) {
+        val lessons = remember(word.lemma, content, hebrew) {
             content.sentences.filter { s -> s.tokens.any { it.lemma == word.lemma } }
-                .take(3).map { Triple(it.text, it.translation, it.citation) }
+                .take(3).map { DictionaryExample(it.text, it.translation, it.citation, hebrew.translations(it.id).firstOrNull()) }
         }
-        val readings = remember(word.lemma) {
+        val readings = remember(word.lemma, content, hebrew) {
             content.passages.flatMap { p ->
-                p.sentences.filter { s -> s.tokens.any { it.lemma == word.lemma } }.map { Triple(it.text, it.translation, p.citation) }
+                p.sentences.filter { s -> s.tokens.any { it.lemma == word.lemma } }.map {
+                    DictionaryExample(it.text, it.translation, p.citation, hebrew.readingTranslation(it.id))
+                }
             }.take(3 - lessons.size)
         }
         val examples = lessons + readings
@@ -237,13 +240,15 @@ private fun WordDetail(vm: AppViewModel, content: Content, word: Word) {
             Text(stringResource(R.string.word_no_examples), style = MaterialTheme.typography.bodySmall, color = ink,
                 modifier = Modifier.padding(top = 6.dp))
         }
-        for ((text, english, citation) in examples) {
+        for ((text, english, citation, hebrewText) in examples) {
             Text(latin(text), style = MaterialTheme.typography.bodyLarge, color = ink, modifier = Modifier.padding(top = 8.dp))
-            Text(english, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = ink)
+            StudyText(english, hebrewText, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic), color = ink)
             Text(citation, style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.7f))
         }
     }
 }
+
+private data class DictionaryExample(val text: String, val english: String, val citation: String, val hebrew: String?)
 
 /** One grammar card, opened from the reference. */
 @Composable

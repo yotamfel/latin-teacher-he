@@ -253,8 +253,8 @@
     <string name="passage_locked">ייפתח בסיום יחידה %1$d: %2$s</string>
     <string name="passage_read_times">נקרא ✓</string>
     <string name="passage_new">חדש</string>
-    <string name="show_english">הצגת תרגום לאנגלית</string>
-    <string name="hide_english">הסתרת התרגום לאנגלית</string>
+    <string name="show_english">הצגת תרגום</string>
+    <string name="hide_english">הסתרת התרגום</string>
     <string name="show_scansion">הצגת הסריקה</string>
     <string name="hide_scansion">חזרה למילים</string>
     <string name="scansion_key">קו מסמן הברה ארוכה וקשת מסמנת קצרה. הברה באפור נשמטת. הקווים האנכיים מפרידים בין רגליים.</string>
